@@ -1,0 +1,123 @@
+{
+  "sources": [
+    "Data/DTU1_anonymous.csv",
+    "Data/DTU2_anonymous.csv"
+  ],
+  "source_counts": {
+    "DTU1": {
+      "choices": 2160,
+      "participants": 80,
+      "observed_ordered_arrival_pairs": 12,
+      "unobserved_rule_allowed_pairs": [
+        [
+          "8:00",
+          "8:10"
+        ],
+        [
+          "9:10",
+          "9:00"
+        ]
+      ]
+    },
+    "DTU2": {
+      "choices": 1012,
+      "participants": 42,
+      "observed_ordered_arrival_pairs": 12,
+      "unobserved_rule_allowed_pairs": [
+        [
+          "8:00",
+          "8:10"
+        ],
+        [
+          "9:10",
+          "9:00"
+        ]
+      ]
+    }
+  },
+  "choices": 3172,
+  "participants": 122,
+  "arrival_range": [
+    "8:00",
+    "9:10"
+  ],
+  "possible_ordered_arrival_pairs": 14,
+  "model": "logit P(canteen) = intercept + slope * minutes after 8:00",
+  "intercept": 11.00842168624786,
+  "slope_per_minute": -0.2226674317829353,
+  "half_probability_minutes_after_8": 49.438849669669196,
+  "bootstrap_unit": "individual choice",
+  "bootstrap_seed": 1,
+  "bootstrap_resamples": 10000,
+  "converged_bootstrap_fits": 10000,
+  "confidence_level": 0.95,
+  "confidence_band": "pointwise percentile (2.5th and 97.5th percentiles)",
+  "confidence_bounds_by_arrival": {
+    "8:00": {
+      "lower": 0.9999560618806151,
+      "upper": 0.9999949722503356
+    },
+    "8:10": {
+      "lower": 0.9996658679148757,
+      "upper": 0.999940722408263
+    },
+    "8:20": {
+      "lower": 0.9974478217374304,
+      "upper": 0.9993068869408149
+    },
+    "8:30": {
+      "lower": 0.9807834283260394,
+      "upper": 0.9919499388618029
+    },
+    "8:40": {
+      "lower": 0.8679835268364892,
+      "upper": 0.9139997899838003
+    },
+    "8:50": {
+      "lower": 0.4372242532608105,
+      "upper": 0.5001181357152352
+    },
+    "9:00": {
+      "lower": 0.06723400409629957,
+      "upper": 0.10784300568626491
+    },
+    "9:10": {
+      "lower": 0.006190745208260833,
+      "upper": 0.01528750446926682
+    }
+  },
+  "counts_by_arrival": {
+    "8:00": {
+      "total": 133,
+      "canteen": 132
+    },
+    "8:10": {
+      "total": 384,
+      "canteen": 382
+    },
+    "8:20": {
+      "total": 536,
+      "canteen": 533
+    },
+    "8:30": {
+      "total": 530,
+      "canteen": 525
+    },
+    "8:40": {
+      "total": 515,
+      "canteen": 460
+    },
+    "8:50": {
+      "total": 543,
+      "canteen": 270
+    },
+    "9:00": {
+      "total": 402,
+      "canteen": 23
+    },
+    "9:10": {
+      "total": 129,
+      "canteen": 0
+    }
+  }
+}

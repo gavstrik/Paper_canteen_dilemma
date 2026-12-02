@@ -36,3 +36,21 @@ latex/cd_sm.synctex.gz
 latex/cd_sm.pdf
 latex/cd.out
 latex/cd_sm.synctex.gz
+latex/PLOS ONE/plos_latex_template.bbl
+latex/PLOS ONE/plos_latex_template.blg
+latex/PLOS ONE/plos_latex_template.dvi
+latex/PLOS ONE/plos_latex_template.fdb_latexmk
+latex/PLOS ONE/plos_latex_template.fls
+.gitignore
+latex/PLOS ONE/plos_latex_template.out
+latex/PLOS ONE/plos_latex_template.pdf
+.gitignore
+latex/TARK 2027/main.bbl
+.gitignore
+latex/TARK 2027/main.blg
+latex/TARK 2027/main.fdb_latexmk
+latex/TARK 2027/main.fls
+latex/TARK 2027/main.out
+latex/TARK 2027/main.pag
+latex/PLOS ONE/plos_latex_template.pdf
+latex/PLOS ONE/plos_latex_template.pdf

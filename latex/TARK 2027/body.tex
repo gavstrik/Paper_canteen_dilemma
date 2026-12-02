@@ -1,7 +1,7 @@
 \section{Introduction}
 Anybody who has been caught up in a sidewalk dance knows that human coordination without common knowledge about each other's intentions is prone to failure. Thus, cooperating humans have evolved techniques by which to create common knowledge in practice, such as eye contact, conventions, and broadcasted messages. When common knowledge cannot be obtained, humans routinely act upon their private knowledge, or upon their shared reasoning about other minds. While we know much about human limits to such higher-order belief reasoning, little is known about at which point, and under which circumstances, shared knowledge becomes effectively indistinguishable from common knowledge. We investigate this question with a novel recursive coordination game with imperfect information, and show that people consistently act as if they have common knowledge about a fact, even in situations where they share only the shallowest levels of their state of mind.  
 
-Successful group coordination requires complementary choices among group members, which, in turn, requires communication of beliefs and intentions in such a way that they become common knowledge~\cite{fagin1995reasoning}. A fact is said to be \textit{common knowledge} if everyone knows it, and everyone knows everyone knows it, and everyone knows everyone knows everyone knows it, and so on, ad infinitum~\cite{lewis1969convention, clark1981definite, schelling1980strategy, aumann1976agreeing}. If the premise of  ``everyone knows'' is not infinitely nested, but only nested to finite depth, we instead have \emph{shared knowledge}. If there is no nested knowledge about knowledge at all and not everyone necessarily knows the fact, we have \emph{private knowledge}.
+Successful group coordination requires complementary choices among group members, which, in turn, requires reliable, public communication of beliefs and intentions in such a way that they become common knowledge~\cite{fagin1995reasoning}. A fact is said to be \textit{common knowledge} if everyone knows it, and everyone knows everyone knows it, and everyone knows everyone knows everyone knows it, and so on, ad infinitum~\cite{lewis1969convention, clark1981definite, schelling1980strategy, aumann1976agreeing}. If the premise of  `everyone knows' is not infinitely nested, but only nested to finite depth, we instead have \emph{shared knowledge}. If there is no nested knowledge about knowledge at all and not everyone necessarily knows the fact, we have \emph{private knowledge}.
 
 Let us illustrate the difference between these notions with an example. Two friends, Agnes and Bertram, are taking different trekking routes on the same mountain, and have agreed to meet at the top. The equipment essential for an overnight stay at the top has been divided between their backpacks, so it's crucial for their safety that they meet there before it gets dark. On the way to the top, they both observe bad weather approaching, which makes it safer to go back to the base. At this point it is \emph{shared knowledge to depth one} (or \emph{first-order shared knowledge}) between them that bad weather is approaching: both know it, but neither knows whether the other knows (we follow~\cite{clark1981definite,herzig2015share}; see Appendix~\ref{A:definitions} for formal definitions and our choice of conventions). Agnes then sends a text message: ``Bad weather approaching. Let's meet at base.'' Since the mobile network is unstable, she asks Bertram to confirm, and receives his confirmation.
 %However, they are both uncertain about whether the other person has seen the bad weather, so they cannot expect the other person to necessarily go to the base. The most dangerous situation is if one of them goes to the base and the other goes to the top, since then one of them is left at the top without the necessary equipment to stay there for the night. 
@@ -9,7 +9,7 @@ Let us illustrate the difference between these notions with an example. Two frie
 %More generally, a fact is \emph{private knowledge} in a group of agents if some non-empty subset of the agents know the fact. For the special case where everybody in the group knows it, we say that there is \emph{shared knowledge to depth one} (or \emph{first-order shared knowledge}) of the fact~\cite{clark1981definite}. The exact border between what is considered private and shared knowledge vary between authors. Some consider the case where everybody knows a fact to still only be private knowledge, and that for it to be shared knowledge, at least one agent also needs to know that they all know. The notion of shared knowledge we use in this paper, where shared knowledge only requires that everybody knows, is the one originally used by~\cite{clark1981definite}, and also the one often seen in (epistemic) logic~\cite{herzig2015share}. Formal definitions of private, shared and common knowledge as well as a more detailed discussion of our choice of conventions can be found in Appendix \ref{A:definitions}. 
 %\footnote{\supplementary_name is accessible at \url{http://www2.compute.dtu.dk/\~tobo/cd_sm.pdf}.}
 %Since Agnes doesn't know whether Bertram knows about the bad weather, she would like to warn him and suggest to meet back at the base. So she sends a text message: ``Bad weather approaching. Let's meet at base.'' However, due to the unstable mobile network signals, she is not certain that the message will go through. Therefore she asks Bertram to confirm that he received the  message. A few minutes later, she receives his confirmation. 
-At this point it has become \emph{shared knowledge to depth two} (or \emph{second-order shared knowledge}) that bad weather is approaching: He knows that she knows, since he received her message, and she knows that he knows, because she received his confirmation. It is not shared knowledge to depth three, since he will be uncertain about whether his confirmation was successfully received (i.e., it's not true that he knows that she knows that he knows). 
+At this point it has become \emph{shared knowledge to depth two} (or \emph{second-order shared knowledge}) that bad weather is approaching: He knows that she knows, since he received her message, and she knows that he knows, because she received his confirmation. It is not shared knowledge to depth three, since he will be uncertain about whether his confirmation was successfully received (i.e., it is not true that he knows that she knows that he knows). 
 %To have \emph{shared knowledge to depth three} (\emph{third-order shared knowledge}), it would additionally be required that A) she knows that he knows that she knows, and B) that he knows that she knows that he knows. In fact, A already holds, since she received (and read) his confirmation. However, B doesn't hold, since he will be uncertain about whether his confirmation was successfully received. Thus we have asymmetry in the level of knowledge of the two agents. If he also asks her to confirm his message, and he receives such a confirmation, then of course he will get to know that she knows that he knows. Then there will be shared knowledge to depth three. However, there will still be a (higher-order) knowledge asymmetry, since Agnes can't be certain that the last message was received.
 
 How many messages back and forth does it take for Agnes and Bertram to coordinate going back to the base? Even after he has confirmed receiving her original message, 
@@ -24,20 +24,83 @@ Appendix \ref{A:definitions} for a more formal definition). %The essence of the 
 
 In practice, shouldn't it be possible to coordinate meeting at the base after one or two messages being sent back and forth? It is likely that this is what Agnes and Bertram would attempt, at least. The questions here are whether 
 %is whether they are fully aware of the risk of miscoordination in this case? After Agnes has sent the message and Bertram has successfully confirmed receiving it, are they aware that the content of the message is still not common knowledge, and that they still risk miscoordination? Or do they now believe it completely safe to go to the base? The questions here are whether 
-A) they can distinguish between the case of $n$th-order shared knowledge and common knowledge, whether B) they are aware of the risk of miscoordination in the case of having only $n$th-order shared knowledge, and whether C) they would act differently in the case of common knowledge than in the case of $n$th-order shared knowledge for some suitable large $n$. 
+A) they can distinguish between the cases of private, shared and common knowledge, whether B) they are aware of the risk of miscoordination in the case of having only private or shared knowledge, and whether C) they would act differently in the case of common knowledge than in the case of $n$th-order shared knowledge for some suitable large $n$. 
 % as if they have common knowledge despite only having $n$th-order shared knowledge.    
 
 
 % Isn't it a purely mathematical problem with no practical implications for humans trying to coordinate their actions? One of the main goals of this paper is to argue that the answer to both questions is no. \tsn{Skal vi ændre formuleringen så vi ikke direkte påstår det har praktiske implikationer ift mennesker, men mere beskriver at det har konsekvenser i det omfang sådanne problematiske epistemiske strukturer findes, selvom (eller specielt derfor), at vi ikke kan indse at de er problematiske (som vores forsøg viser, og som er tydeligt når selv i mountrain-trekking eksemplet er mange kritiske)} 
 %In order to make that argument, 
-We have designed a two-player coordination game that has a similar underlying mathematical structure as this trekking example, but cast in a simpler setting, where the higher-order uncertainty is established already when the game is initialised and not, as above, through a series of message passings. In this game, our experiments show that human players indeed try to coordinate on the preferred outcome even when only having low orders of shared knowledge\modified{, which often results in severe cases of miscoordination with high penalty.} Our game suggests that the answer to C above is sometimes a ``no'': Most players definitely act as if they have common knowledge, even though they don't\modified{, and end up with payoffs that are significantly lower than what they could have received}. Our results indicate that the lack of common knowledge does not defer people from being confident in their ability to coordinate (so the answer to B is also ``no''), except at the very lowest depths of shared knowledge. \modified{This might still be a conscious choice of strategy, but} through follow-up questions and interviews, it seems that the answer to A is also ``no'': Players claim they have common knowledge and that coordination is guaranteed, even when they only have low-order shared knowledge. Our conjecture is that the sole presence of shared knowledge is enough to make participants try to coordinate, and that moderate depths of shared knowledge become effectively indistinguishable from common knowledge. Our follow-up interviews seem to confirm this conjecture. We call this effect ``the curse of shared knowledge'' because even small depths of shared knowledge raises the participant's expectation of being able to coordinate in spite of repeated payoff penalties for having miscoordinated before. We originally developed our game to illustrate that the difference between $n$th-order shared knowledge and common knowledge can have actual strategic implications; it makes it clear that human intuitions about common knowledge can be misleading and may have costly consequences.
+We have designed a two-player coordination game that has a similar underlying mathematical structure as this trekking example, but cast in a simpler setting, where the higher-order uncertainty is established already when the game is initialized and not, as above, through a series of message passings. In this game, our experiments show that human players indeed try to coordinate on the preferred outcome even for the lowest orders of knowledge\modified{, which often results in severe cases of miscoordination with high penalty.} Our game suggests that the answer to C above is sometimes a ``no'': Most players definitely act as if they have common knowledge, even though they don't\modified{, and end up with payoffs that are significantly lower than what they could have received}. Our results indicate that the lack of common knowledge does not defer people from being confident in their ability to coordinate (so the answer to B is also ``no'').
+% except at the very lowest depths of shared knowledge. 
+\modified{This might still be a conscious choice of strategy, but} through follow-up questions and interviews, it seems that the answer to A is also ``no'': Players claim they have common knowledge and that coordination is guaranteed, even when they only have private or low-order shared knowledge. 
+%Our conjecture is that the sole presence of shared knowledge is enough to make participants try to coordinate, and that moderate depths of shared knowledge become effectively indistinguishable from common knowledge. 
+%Our follow-up interviews seem to confirm this conjecture. We call this effect ``the curse of shared knowledge'' because even small depths of shared knowledge 
+Even the lowest levels of knowledge raises the participants'
+expectations of being able to coordinate in spite of repeated payoff penalties for having miscoordinated before. We originally developed our game to illustrate that the difference between private, shared and common knowledge can have actual strategic implications; it makes it clear that human intuitions about common knowledge can be misleading and may have costly consequences.
 
-\section{The Canteen Dilemma}
-We develop two versions of the game: a purely abstract version involving playing cards and a contextualised version based on an everyday scenario of meeting for coffee in a workplace canteen, hence the name \emph{The Canteen Dilemma}. The two versions are structurally equivalent, except for their payoff structures. They both reward successful coordination on the preferred option more highly than coordination on the alternative, which again is rewarded significantly higher than miscoordination; but their specific payoffs differ. The game is inspired by the structure of the \emph{Consecutive Number Riddle}, also called the \emph{Conway Paradox}, see e.g.\ \cite{van1980conway,van2015one}.
-The rules of the abstract version are as follows (see Appendix~\ref{app:dis-rules-full} for the full rule set): 
+\section{The Canteen Dilemma and the Consecutive Number Game}
+We develop two versions of the game: a purely abstract version involving playing cards, called the \emph{Consecutive Number Game}, and a contextualised version based on an everyday scenario of meeting for coffee in a workplace canteen, called the \emph{Canteen Dilemma}. The two versions are structurally equivalent, except for their payoff structures. They both reward successful coordination on the preferred option more highly than coordination on the alternative, which again is rewarded significantly higher than miscoordination; but their specific payoffs differ. Both games are inspired by the structures of the \emph{Consecutive Number Riddle}, also called the \emph{Conway Paradox}~\cite{van1980conway,van2015one} and of \emph{Rubinstein's Electronic Mail Game}~\cite{rubinstein1989electronic}. The introductory story of the Canteen Dilemma goes as follows:  %(see Appendix~\ref{app:dis-rules-full} for the full rule set): 
+\begin{quote}
+Every morning you arrive at work between 8:00 am and 9:10 am. You and your
+colleague will arrive by bus 10 minutes apart. Example: You arrive at \textbf{8:40 am}. Your
+colleague may arrive at \textbf{8:30 am}, or \textbf{8:50 am}. Both of you like to meet in the canteen
+for a cup of coffee. If you arrive before 9:00 am, you have time to go to the canteen,
+but you should only go if your colleague goes to the canteen as well. If you or your
+colleague arrive at 9:00 am or later, you should go straight to your oﬀices.
+\end{quote}
+\begin{figure} %[t]
+\[
+  \begin{tikzpicture}[align=center,x=1.7cm,y=1.1cm,
+    indistinguishable/.style={dashed,draw=black!75,line width=0.45pt}]
+   % All eight arrival times, including both endpoints.
+   \foreach \column in {2,...,9} {
+     \pgfmathtruncatemacro{\shade}{5+7*mod(\column,2)}
+     \fill[black!\shade] (\column-0.5,-2.9) rectangle ++(1,4.4);
+   }
+   \node[anchor=west,align=left] at (0.25,-2.4) {knowledge \\ level of $p$:};
+   \node[anchor=west,align=left,red] at (0.25,0.9) {arrival time \\ player 1:};
+   \node[anchor=west,align=left,mygreen] at (0.25,-1.5) {arrival time \\ player 2:};
+   \foreach \column/\time in {2/8:00,3/8:10,4/8:20,5/8:30,6/8:40,7/8:50,8/9:00,9/9:10} {
+     \node[red] (p1-\column) at (\column,1) {\time};
+     \node[mygreen] (p2-\column) at (\column,-1.5) {\time};
+   }
+   % All ordered adjacent pairs allowed by the stated rules.
+   \foreach \column in {2,...,8} {
+     \pgfmathtruncatemacro{\nextcolumn}{\column+1}
+     \draw[indistinguishable] (p1-\column) -- (p2-\nextcolumn);
+     \draw[indistinguishable] (p2-\column) -- (p1-\nextcolumn);
+   }
+   \foreach \column in {2,...,5} {
+     \pgfmathtruncatemacro{\depth}{6-\column}
+     \node at (\column,-2.4) {shared\\ depth \depth};
+   }
+   \node at (6,-2.4) {private};
+   \foreach \column in {7,...,9} {
+     \node at (\column,-2.4) {none};
+   }
+   % Fitted to all 3,172 choices from DTU1 and DTU2.
+   \input{plots/dtu_knowledge_curve}
+  \end{tikzpicture}
+  \]
+  \caption{The information structure of the Canteen Dilemma used in DTU1 and DTU2, showing all adjacent arrival pairs allowed by the stated rules. The dashed diagonal lines express indistinguishability for the players, e.g.\ player 1 arriving at 8:40 (in red) considers both 8:30 and 8:50 possible for player 2 (in green). The alternating gray bands distinguish the arrival-time columns. Here, $p$ means that both players arrive before 9:00. Below each arrival time, we mark the highest level of knowledge of $p$ guaranteed when one of the players arrives at this time. The blue curve shows the fitted probability of choosing the canteen (upper limit) rather than the office (lower limit), using all 3,172 choices made by 122 participants in DTU1 and DTU2 (Section~\ref{sect:experimental-design}). The shaded orange region is a 95\% pointwise confidence band from 10,000 bootstrap resamples of individual choices.
+  }\label{fig:indistinguish}
+\end{figure}
+The game is played in a number of rounds. At the beginning of each round, players are told only their own arrival time and choose
+between the canteen and the oﬀice. The game has three possible outcomes in each round: 1) both choose the canteen which we refer to as \emph{coordination into the canteen}; 2) both choose their respective offices which we refer to as \emph{coordination into the offices}; 3) one chooses the canteen and the other chooses the office which we refer to as \emph{miscoordination}. After choosing, players estimate their certainty that their colleague will make the same choice (on a five-point Likert scale). Players start with an endowment of \$30, and in each of the 30 rounds a penalty is subtracted from it. As it is a coordination game, both players receive the same payoff (penalty) in each round. Payoffs are tiered in such a way that a small penalty is deducted for successful coordination into the canteen (achieving the highest payoff), which is doubled for coordination into the oﬀices (achieving the second-highest payoff),
+while the penalty for miscoordination or forbidden choices, i.e., going to the canteen at 9 am or after, is much larger (up to 921 times larger, meaning a significantly lower payoff than the previous two). This means that if a pair of players miscoordinate often, they risk losing all their endowment, in which case their game terminates prematurely. Penalties are calculated by a logarithmic scoring rule, which depends on the decision and the certainty estimate by each player (Appendix~\ref{appendix:payoffs}).
+
+Let $p$ denote the proposition ``both players arrive before 9:00''.
+Note that only when $p$ holds, it is possible for the players to receive the highest payoff, by both going to the canteen. Note also that when $p$ is false, then if one of the players still go to the canteen, they will receive the lowest payoff. However, unless $p$ is common knowledge, the players can never be guaranteed to coordinate on that highest payoff (see Section \tobo{add reference} for details on this argument). When player 1 arrives at 8:40, she has private knowledge that $p$ (since then player 2 arrived at latest at 8:50). However, there is not necessarily shared knowledge of $p$ in this case: if player 2 indeed arrived at 8:50, he will not know $p$ (corresponding to arrival times 8:40 and 8:50 in Fig.~\ref{fig:indistinguish}). Now consider the case where player 1 arrives at 8:30. In this case, the two players have (first-order) shared knowledge that $p$, since player 2 will then at latest have arrive at 8:40, and we already concluded that this is sufficient to (privately) know $p$. But since arriving at 8:40 is not sufficient to guarantee shared knowledge of $p$, we don't necessarily have second-order shared knowledge in this case. More generally, if a player arrives at $8{:}40-0{:}10n$, where $n\geq 1$, there will necessarily be $n$th-order shared knowledge of $p$, but not necessarily $(n+1)$st-order shared knowledge (Fig.~\ref{fig:indistinguish}). This follows a similar pattern as the mountain trekking example and Rubinstein's electronic mail game~\cite{rubinstein1989electronic}, except here the depth of shared knowledge is determined by the arrival times rather than how many messages have been successfully delivered. In the former examples, no number of succesful message deliveries are suﬀicient to achieve common knowledge that it is safe to coordinate on the highest payoff, and similarly here, no arrival time is suﬀiciently low to establish common knowledge of $p$. 
+
+
+
+What are the relevant strategies in this game? A player should never choose canteen unless $p$ is true, since that would necessarily lead to the highest penalty (up to \$9.21 in a single round). However, it is also crucial that the two players choose the same action, since otherwise they also get the highest penalty. So it would seem they should only play canteen if $p$ is common knowledge, a fact that can never be established. So it seems that to play optimally, they are forced to always choose canteen, which we will indeed prove optimal in our formal analysis below (Section~\ref{sec:formal-analysis}).
+
+The Consecutive Number Game is formulated in completely abstract terms. This variant of the game was developed to show robustness of our experimental findings with respect to variations in the game formulations. In the Canteen Dilemma, participants might for instance have a certain behavioural bias based on the real-life setting, for instance a bias towards going to the canteen due to a personal
+preference for coffee over office. In the abstract version of the game, we avoid this such biases. The payoff structure is also a bit different, but in the repeated-game setting, the limiting optimal strategy profiles match with the Canteen Dilemma (\tobo{This should be addressed in detail somewhere, maybe in the Formal Analysis, or maybe in an appendix?}). The game is described as follows (see \tobo{add reference} for the full version):  
 \begin{quote}
 \indent
-The 2 players have to try to coordinate their actions, and if they are successful, they will both achieve the same positive reward [...]. The positive reward can either be \$1 or \$2. If you’re miscoordinated, you lose all the money you earned so far in the game. [...] 
+The 2 players have to try to coordinate their actions, and if they are successful, they will both achieve the same positive reward [...]. The positive reward can either be \$1 or \$2. If you're miscoordinated, you lose all the money you earned so far in the game. [...] 
   
 In each round, each player is dealt a face down card. On the face of the card there is a number in the interval 2-10 [...]. The numbers on the two dealt cards are always exactly 1 apart, so if for instance one of the players gets a 3, then the other will either be getting a 2 or a 4. [...] 
 
@@ -50,56 +113,89 @@ Both players then receive rewards depending on the colors of their stones and th
   \item[c)] If both players chose a white stone, then they both receive \$2 (i.e., a white stone), but only if both numbers are strictly below 9, meaning they are both in the interval 2-8. If not, the players lose all the money (stones) they have received in the game so far.
 \end{enumerate}
 \end{quote}
-\begin{figure} %[t]
+
+
+
+Below, we first perform a formal analysis of the games and their optimal strategies, and afterwards we analyze the strategies that the participants actually play (spoiler alert: they adopt strategies that are very far from being optimal).  
+\section{Formal Analysis} \label{sec:formal-analysis}
+\def\ncut{n_{cut}}
+\def\umax{u_{max}}
+\def\umid{u_{mid}}
+\def\umin{u_{min}}
+\def\nmin{n_{min}}
+\def\nmax{n_{max}}
+
+
+
+We analyse the Canteen Dilemma and the Consecutive Number Game under one, slightly generalising both. % As it is a common-payoff coordination game, 
+First fix natural numbers $\nmin$ and $\nmax$ with $\nmin < \nmax$ (for simplicity of the formal analysis, we will assume that both are odd). The game has two strategic players, \emph{player 1} and \emph{player 2}, and a non-strategic player, \emph{Nature}. Initially, Nature chooses a pair ${\bf n} = (n_1,n_2)$ of natural numbers with $n_1,n_2 \in [\nmin,\nmax]$ and $|n_1-n_2| =1$. Player 1 is then presented with the number $n_1$ and player 2 with the number $n_2$. The assumption that $|n_1-n_2| =1$ can be made without loss of generality, since arrival times on a 10-minute grid can be equivalently represented by consecutive natural numbers. For $i = 1,2$, player $i$ now chooses an action $c_i \in \{r,s\}$ ($r$ for risky and $s$ for safe). Supposing fixed utility values $\umax > \umid > \umin$ (high coordination utility $>$ low coordination utility $>$ miscoordination utility), and supposing a fixed cutoff value $\ncut \in \mathbb{N}$ such that for $n_i \geq \ncut$, $\umax$ can't be acheived, 
+%for when coordination for the high utility is no longer possible, 
+the common utility received by players 1 and 2 %, $u_{\bf n}(c_1,c_2)$,
+is given by:
+%The common utility , denoted $u_{\bf n}$ is then given by:
 \[
-  \begin{tikzpicture}[align=left,xscale=1.1,yscale=1.1]
-   \node[anchor=west] at (-0.5,-2.5) {knowledge \\ level of $p$:}; %of\\ sufficient time for canteen:};
-   \node[anchor=west,red] at (-0.5,0.9) {card number \\ player 1:};
-   \node[anchor=west,mygreen] at (-0.5,-1) {card number \\ player 2:};
-   \node[red] (n1820) at (3,1) {5};
-   \node[mygreen] (n2820) at (3,-1) {5};
-    \node[red] (n1830) at (5,1) {6};
-   \node[mygreen] (n2830) at (5,-1) {6};
-   \draw[-] (n1820) to (n2830);
-   \draw[-] (n2820) to (n1830);
-  \draw[dashed] (4,-3) to (4,1.5);
-    \node[red] (n1840) at (7,1) {7};
-   \node[mygreen] (n2840) at (7,-1) {7};
-    \node[red] (n1850) at (9,1) {8};
-   \node[mygreen] (n2850) at (9,-1) {8};
-     \draw[-] (n2840) to (n1850);
-   \draw[-] (n1840) to (n2850);
-   \draw[-] (n1830) to (n2840);
-   \draw[-] (n2830) to (n1840);
-  \draw[dashed] (6,1.5) to (6,-3);
-  \draw[dashed] (8,1.5) to (8,-3);
-     \node[red] (n1900) at (11,1) {9};
-   \node[mygreen] (n2900) at (11,-1) {9};
-    \node[red] (n1910) at (13,1) {10};
-   \node[mygreen] (n2910) at (13,-1) {10};
-     \draw[-] (n2850) to (n1900);
-   \draw[-] (n1850) to (n2900);
-   \draw[-] (n1900) to (n2910);
-   \draw[-] (n2900) to (n1910);
-  \draw[dashed] (12,1.5) to (12,-3);
-  \draw[dashed] (10,1.5) to (10,-3);
-  \node at (13,-2.5) {none};
-  \node at (11,-2.5) {none};
-  \node at (9,-2.5) {none};
-  \node at (7,-2.5) {private};
-  \node at (5,-2.5) {shared\\ depth 1};
- \node at (3,-2.5) {shared\\ depth 2};
- \node at (7.8,0)
- 	{\includegraphics[scale=.825]{fig5_logit_all}};
-  \end{tikzpicture}
-  \]
-  \caption{The solid diagonal lines express indistinguishability for the players, e.g.\ player 1 receiving a 7 (in red) considers both 6 and 8 possible for player 2 (in green). 
-  Below each possible  card number, we have marked the highest level of knowledge of $p$ guaranteed when one of the players receive this number. In blue, a binary logistic regression of the probability of selecting a white stone (upper limit) or a black stone (lower limit), fitted on all choices in the DIS experiments (\tobo{add section}, $n= \tobo{add number}$); its  width is the 95\% confidence interval from 10.000 bootstrapped resamples. \tobo{the blue line is not currently based on DIS data. fix it.} 
-  % of all choices in all three experiments ($\text{n}=7432$).
-  }\label{fig:indistinguish}
-\end{figure}
-Let $p$ denote the proposition ``both number are strictly below 9''. When player 1 receives a 7, she has private knowledge that $p$ (since then player 2 received at most an 8). However, there is not necessarily shared knowledge of $p$ in this case: If player 1 received a 7, player 2 might have received an 8, and in that case player 2 doesn't know $p$ (Fig.~\ref{fig:indistinguish}). Now consider the case where player 1 receives a 6. In this case, the two players have (first-order) shared knowledge that $p$, since player 2 will then at most have received a 7, and we already concluded that this is sufficient to (privately) know $p$. But since receiving a 7 is not sufficient to guarantee shared knowledge of $p$, we don't necessarily have second-order shared knowledge in this case. More generally, if a player receives the number $8-n$, where $n\geq 1$, there will necessarily be $n$th-order shared knowledge of $p$, but not necessarily $(n+1)$st-order shared knowledge. This follows a similar pattern as the mountain trekking example, except here the depth of shared knowledge is determined by the numbers on the received cards rather than how many messages have been successfully delivered. In the mountain trekking example, no number of message deliveries were suﬀicient to achieve common knowledge, and similarly here, no card number is
-suﬀiciently low to establish common knowledge of $p$. 
+  u_{\bf n}(c_1,c_2) = 
+  \begin{cases}
+  \umax &\text{if } c_1 = c_2 = r \text{ and } n_1, n_2 < \ncut \\
+  \umid &\text{if } c_1 = c_2 = s \\
+  \umin &\text{if } c_1 \neq c_2 \text{ or } n_1 \geq \ncut \text{ or } n_2 \geq \ncut
+  \end{cases}
+%  \begin{array}{l}
+    %    u_{\bf n}(s,s) =  u_l \\
+ %   u_{\bf n}(s,s) = & u_l \\
+%  \end{array}
+\]
+In the DIS experiments, we have $\ncut = 9$. Using $\sim_i$ for the indistinguishability relation of player $i$, for all $n_1,n_2,m_1,m_2 \in [\nmin,\nmax]$, we have $(n_1,n_2) \sim_i (m_1,m_2)$ iff $n_i=m_i$ and $n_{3-i}, m_{3-i} \in \{ n_i-1, n_i+1 \}$~\cite{van1980conway,ditmarsch2008dynamic}: If player 1 receives $n$, she knows that player 2 has received $n-1$ or $n+1$, but doesn't know which; and symmetrically for player 2. Letting $\sim_C\ = (\cup_{i=1,2} \sim_i)^*$ denote the common knowledge relation, we get that $(n_1,n_2) \sim_C (m_1,m_2)$ implies $n_1 \equiv m_1 \pmod 2$ and $n_2 \equiv m_2 \pmod 2$. Thus it is common knowledge among players 1 and 2 who received an even number and who received an odd number. We can therefore decompose the game into two independent component games~\cite{aumann1976agreeing,lehrer2006restrictions}: in one of these, player 1 always receives an odd number, and player 2 an even number; in the other, the parities are reversed. Due to the independence, and completely symmetry, of the two component games, we can restrict attention to one of them, the one where player 1 always receives an odd number. 
+
+We first consider pure stage-game strategies. Each player's strategy is a mapping from the numbers that the player can receive to $\{r,s\}$. Since we have assumed that player 1 always receives an odd number, we can represent a \emph{strategy profile} by a single mapping $\sigma: [\nmin,\nmax] \to \{r, s\}$. For odd $n$, $\sigma(n)$ denotes the action chosen by player 1 upon receiving $n$, and for even $n$, it denotes the action chosen by player 2. The payoff of strategy profile $\sigma$ on the pair ${\bf n} = (n_1,n_2)$ is then defined as $u_{\bf n}(\sigma) = u_{(n_1,n_2)} (\sigma(n_1),\sigma(n_2))$. We use $N$ to denote the set of pairs that Nature can choose from, i.e., we let $N = \{ (n_1,n_2) \mid n_1,n_2 \in [\nmin,\nmax]; |n_1-n_2| = 1; \text{$n$ is odd} \}$. Nature chooses a pair ${\bf n}\in N$ uniformly at random.~\footnote{This was left implicit in the description of the game that the DTU participants received. A non-uniform probability distribution can under certain conditions affect which strategy profiles are optimal.} The \emph{expected utility} of $\sigma$ is then $U(\sigma) =  \frac{1}{|  {N} |} \sum_{{\bf n} \in N} u_\mathbf{n}(\sigma)$ (as it is a common-payoff game, there is only one utility value to be computed). An \emph{optimal strategy profile} is any strategy profile $\sigma^*\in\arg\max_\sigma U(\sigma)$. We will now through a sequence of easy lemmas show that there are only two candidates for being optimal strategy profiles. 
+
+The proofs of the following lemmas are given in Appendix~\ref{app:lemma-proofs}. Lemma~\ref{lemma:no-canteen-at-nine} shows that it is always optimal to play safe ($s$) when the received number is larger than or equal to $\ncut$ (in Canteen Dilemma terms, it is always optimal to go the offices at $9{:}00$ or later). Lemma~\ref{lemma:no-c-after-o} shows that it is never optimal to play safe on $n$ but risky on $n+1$ (in Canteen Dilemma terms, one should never choose office at a later arrival time than one would choose canteen). Lemma~\ref{lemma:canteen-propagate} shows that if one plays risky on $n$, one should also play risky on $n+1$, except if $n+1 \geq \ncut$ (in Canteen Dilemma terms, if deciding to sometimes go to the canteen, one should choose to go canteen in all cases except at $9{:}00$ or later). These lemmas together allow us to identify the optimal strategies (Theorem~\ref{theorem:all-office-or-cut-off}). 
+\begin{lemma}\label{lemma:no-canteen-at-nine}
+If a strategy profile $\sigma$ is optimal then $\sigma(n) =s$ for all $n \geq \ncut$.
+\end{lemma}
+\begin{lemma}\label{lemma:no-c-after-o}
+If a strategy profile $\sigma$ with $\sigma(n)=s$ is optimal, then $\sigma(n+1) = s$.
+%Let $\sigma$ be an optimal strategy profile. For all numbers $n$, if $\sigma(n) = s$ then $\sigma(n + 1) = s$.
+\end{lemma}
+\begin{lemma}\label{lemma:canteen-propagate} 
+If a strategy profile $\sigma$ with $\sigma(n) = r$ for some $n < \ncut -1$ is optimal, then $\sigma(n+1) = r$. 
+%Let $\sigma$ be an optimal strategy profile. If $n < \ncut - 1$ and $\sigma(n) = r$, then $\sigma(n + 1) = r$.
+\end{lemma}
+%\begin{definition}
+%A \emph{cut-off strategy profile with cut-off $n'$} is a strategy profile $\sigma$ with $\sigma(n) = r$ for all $n < n'$ and $\sigma(n) = s$ for all $n \geq n'$. 
+%The cut-off strategy profile with cut-off $\nmin$ is also called the \emph{all-office strategy profile}.
+%\end{definition}
+%The ``canteen-before-9'' strategy profile discussed above has cut-off $\ncut$. We now get the result on optimal strategy profiles claimed in the informal discussion.
+\begin{theorem}\label{theorem:all-office-or-cut-off}
+Let \emph{maxrisk} denote the strategy profile with $\sigma(n) = r$ for all $n < \ncut$ and $\sigma(n) = s$ for $n \geq \ncut$. Let \emph{maxsafe} be the strategy profile having $\sigma(n) = s$ for all $n$. Independent of the choices of $\nmin$, $\nmax$, $\umin$, $\umid$ and $\umax$, any optimal pure stage-game strategy profile is either maxrisk or maxsafe.
+%  Any optimal strategy profile is either the all-office strategy profile or the cut-off strategy profile with cut-off $\ncut$.
+\end{theorem}
+\begin{proof}
+Let $\sigma$ be an optimal strategy profile. If $\sigma(\nmin) = s$, repeated application of Lemma~\ref{lemma:no-c-after-o} gives $\sigma(n) = s$ for every number in the domain, so $\sigma$ is maxsafe.
+If $\sigma(\nmin) = r$, repeated application of Lemma~\ref{lemma:canteen-propagate} gives $\sigma(n) = r$ for every $n < \ncut$ in the domain. Lemma~\ref{lemma:no-canteen-at-nine} gives the safe action for every $n \geq \ncut$ in the domain. Thus $\sigma$ is maxrisk.
+\end{proof}
+In Canteen Dilemma terms, the maxrisk strategy profile specifies to go to the canteen at all time points before $9{:}00$, whereas the maxsafe strategy profile specifies to always go to the office. Since Nature's choices are independent and identically distributed across rounds, repeating an optimal stage-game strategy profile yields an optimal repeated-game strategy profile. In the (rare) cases where both maxrisk and maxsafe are optimal, any mixed strategy involving the two is obviously also optimal.
+%Furthermore, in the variants of the games we look at, only maxsafe is optimal, so it's not relevant to look at mixed optimal strategies. 
+
+Whether maxrisk or maxsafe or both are optimal depends on the choice of the game parameters $\nmin$, $\nmax$, $\umin$, $\umid$ and $\umax$. In the Canteen Dilemma, maxsafe strongly dominates maxrisk. In the following, we assume that the players always declare the highest possible certainty in their decisions. If both players follow maxsafe in all 30 rounds, they will finish with a final balance of \$29.40 (see Appendix B for details of the payoff structure). This is the highest final balance that can be guaranteed regardless of arrival times, and very close to their initial endowment of \$30. If they both follow maxrisk, they can finish with a final balance of \$29.70 if they never encounter the arrival pairs $(8{:}50,9{:}00)$ or $(9{:}00,8{:}00)$. However, with the arrival pairs chosen uniformly at random, the expected final balance of playing maxrisk is \$0, as there's a $1/6$ probability of getting one of the problematic arrival pairs, and each time it happens, it gives a penalty of \$9.21 (with lower certainty estimates, the differences are smaller). The average final balances actually observed in our experiments were substantially lower than the one guaranteed by maxsafe: \$8.11 in DTU1 and \$7.23 in DTU2.
+
+\section{Experiments}
+
+\section{Results}
+
+\section{Discussion}
+
+\section*{\color{blue} TODO}
+\begin{itemize}
+  \item Thomas: Consider to show that what people play is not only not optimal, it's not even Nash (playing 50/50 at cutoff - 1). 
+  \item Check: Did Rubinstein (or someone else) do our kind of formal analysis of his game?
+  \item Look at human subject experiments with the electronic mail game. Compare their experimental results with ours: 1) Colin F. Camerer. Behavioral Game Theory: Experiments in Strategic Interaction. Princeton University Press, 2003, pp. 226-232; 2) Toshiji Kawagoe and Hirokazu Takizawa. An experimental study of e-mail games with strategic information transmission and communication cost. Economics Bulletin, 32(4), 2921-2929, 2012.
+  \item Thomas: What are the other notions of common knowledge (ask Gaia). Maybe they don't play according to *any* existing notion of common knowledge.
+  \item The confidence indications are crucial are crucial for our analyses on their false belief that they can coordinate. So it's important that they are given sufficient attention in the paper.  
+  \item Add the Experiments and Results sections. An option is to take departure in the version proposed by Claude. But we need to make it shorter than the Claude version. So maybe certain details of the experiments should be in the appendix? And for the results, we might also need to select what to include. The postgame question figure is important, but I also like the certainty estimates and the mean frequencies through the 30 rounds.  
+\end{itemize}
+
+
 
 
 \tobo{\section*{OLD STUFF BELOW. TO BE FIXED.}}
@@ -175,13 +271,13 @@ The fact that the all-office strategy is the only safe one is counter-intuitive 
 
 The argument of the all-office strategy being safe of course relies on the other player following the same strategy. Since we don't allow players to agree on a strategy with their co-player beforehand, the all-office strategy doesn't necessarily in practice lead to the highest payoff for a particular player. Another issue is that one might decide to play risky instead of safe. Consider the \emph{canteen-before-9} strategy of always going to the canteen before $9{:}00$ and going to the office at later times, all with the highest certainty estimate. If both players choose this strategy and are fortunate to play 10 rounds without any of them arriving  at $9{:}00$ or later, they will get the highest possible payoff of \$9.90---slightly higher than the guaranteed payoff \$9.80 of the all-office strategy. However, if all pairs of arrival times are equally likely, the probability of miscoordination is then $1/6$ (there are 12 pairs of arrival times in total, and 2 of those have one player arriving at $8{:}50$ and the other at $9{:}00$). Miscoordination with the highest possible certainty estimate gives a penalty of \$9.21, so in practice this strategy is of course still significantly worse than the all-office strategy, even if only playing one round (the expected payoff of the canteen-before-9 strategy in a single-round game will be $\$10.00 - \$9.21\cdot 1/6 - \$0.01\cdot 5/6 = \$8.46$, whereas the all-office strategy guarantees a payoff of $\$10.00-\$0.02 = \$9.98$, cf.\ Appendix~\ref{appendix:payoffs}).
 
-In Appendix~\ref{appendix:formal}, %Formal Analysis, 
+In Section~\ref{sec:formal-analysis}, %Formal Analysis, 
 %section \tobo{Is that the same as Material and Methods?} \tsn{Since Methods below include formal game strategies, it is correct here. We could change "Methods" to "Material and Methods" yes} 
 we make the reasoning about game strategies formally precise. We show that independently of the particular payoff structure (only using the relative order of the payoffs, not their exact values), there will only be two candidates for the optimal strategy, the all-office strategy and the canteen-before-9 strategy. Which one is then optimal depends on the particular payoff structure and the number of arrival times before and after 9 am. In our specific experiments, with our specific arrival times and payoff structure, the all-office strategy has a significantly higher expected utility than the canteen-before-9 strategy, as already argued. As we will see, the human players in our experiments very rarely play any of these strategies, but seem to believe that it is safe to go to the canteen 
 %before some specific time $t$ ahead of 9 am, but unsafe when arriving at time $t$ or later.  
 when arriving sufficiently ahead of 9 am (e.g.\ before $8{:}50$), but unsafe when arriving later (e.g.\ at $8{:}50$ or later).
 
-A strategy to always go to the canteen if arriving before some cut-off time $t_c$ and always go to the office if arriving at or after $t_c$ is called a \emph{cut-off strategy} (with cut-off $t_c$). The canteen-before-9 strategy is a cut-off strategy with cut-off $9{:}00$ (see Appendix~\ref{appendix:formal} for more details).
+A strategy to always go to the canteen if arriving before some cut-off time $t_c$ and always go to the office if arriving at or after $t_c$ is called a \emph{cut-off strategy} (with cut-off $t_c$). The canteen-before-9 strategy is a cut-off strategy with cut-off $9{:}00$ (see Section~\ref{sec:formal-analysis} for more details).
 
 \section{Results}
 \label{S:results}
@@ -242,14 +338,14 @@ In Fig.~\ref{fig:miscoordinations}, we see the percentage of successful coordina
 \caption{Mean frequencies of canteen choices for all possible arrival times as a function of the number of rounds played. The three fitted horizontal lines, corresponding to arrival times $8{:}40$, $8{:}50$, and $9{:}00$ respectively, represent weighted linear squares (WLS) with the weights chosen to be the square root of the number of data points constituting the mean frequencies for each round, also shown by dot size.}
 \label{timeseries}
 \end{figure}
-Fig.~\ref{timeseries} shows the mean frequency of canteen choices as a function of rounds played for all three experiments. Each color corresponds to a certain arrival time. Clearly, the only arrival times that do not converge towards either the canteen or the office are the arrival times of $8{:}40$ and $8{:}50$, with the former fluctuating around $90\%$ canteen choices and the latter fluctuating around $50\%$ canteen choices. This indicates that there is no behavioral change during the game. Participants arriving at $8{:}40$ or $8{:}50$ do not feel incentivized to change their behavior significantly in subsequent rounds, even though there is a high risk of miscoordination. This is not to say that participants do not learn that canteen choices at $8{:}40$ or $8{:}50$ are dangerous. Partitioning the data from Fig.~\ref{fig:1} into two bins, corresponding to pairs having had no miscoordination and pairs having had one or more miscoordinations (see the supplementary data analysis in Appendix~\ref{app:supplementary-data-analysis}), shows somewhat decreasing certainty estimates around the critical arrival times. However, this does not affect their actual choices. MTurk participants do choose the canteen a little less often after a miscoordination (see Fig.~\ref{fig:certainties} in the appendix), but this does not translate into better payoffs as later miscoordinations just move to earlier arrival times. So even though participants learn that their choices are risky, they do not see any way to improve their strategy (at least not in the short term). Specifically, they never converge to the optimal all-office strategy, and also not to the alternative canteen-before-9 strategy (cf.\ Theorem~\ref{theorem:all-office-or-cut-off} in Appendix~\ref{appendix:formal}). This apparent lack of behavioral change in higher-order social reasoning games was also identified by Verbrugge~\cite{verbrugge2008learning}. 
+Fig.~\ref{timeseries} shows the mean frequency of canteen choices as a function of rounds played for all three experiments. Each color corresponds to a certain arrival time. Clearly, the only arrival times that do not converge towards either the canteen or the office are the arrival times of $8{:}40$ and $8{:}50$, with the former fluctuating around $90\%$ canteen choices and the latter fluctuating around $50\%$ canteen choices. This indicates that there is no behavioral change during the game. Participants arriving at $8{:}40$ or $8{:}50$ do not feel incentivized to change their behavior significantly in subsequent rounds, even though there is a high risk of miscoordination. This is not to say that participants do not learn that canteen choices at $8{:}40$ or $8{:}50$ are dangerous. Partitioning the data from Fig.~\ref{fig:1} into two bins, corresponding to pairs having had no miscoordination and pairs having had one or more miscoordinations (see the supplementary data analysis in Appendix~\ref{app:supplementary-data-analysis}), shows somewhat decreasing certainty estimates around the critical arrival times. However, this does not affect their actual choices. MTurk participants do choose the canteen a little less often after a miscoordination (see Fig.~\ref{fig:certainties} in the appendix), but this does not translate into better payoffs as later miscoordinations just move to earlier arrival times. So even though participants learn that their choices are risky, they do not see any way to improve their strategy (at least not in the short term). Specifically, they never converge to the optimal all-office strategy, and also not to the alternative canteen-before-9 strategy (cf.\ Theorem~\ref{theorem:all-office-or-cut-off} in Section~\ref{sec:formal-analysis}). This apparent lack of behavioral change in higher-order social reasoning games was also identified by Verbrugge~\cite{verbrugge2008learning}. 
 
 \begin{figure} %[t]
   \centering\includegraphics[width=0.6\linewidth]{fig5_DIS.png}
   \caption{Logistic regression of the relationship between card number and choice of a white stone in the qualitative experiment at DIS. The resulting curve shows a very similar overall trend as in the main experiments shown in Fig.~\ref{fig:1}.} 
   \label{fig:dis} 
   \end{figure}  
-Fig.~\ref{fig:dis} shows the results for the alternative version of the game conducted at DIS, where players are dealt cards with numbers from 2 to 9, and choose either a black or a white stones (cf.\ Section~\ref{sect:experimental-design}). Choosing a white stone corresponds to choosing office in the original version of the game, and getting a card with the number $n$ corresponds to arriving at $9{:}00+00{:}10(n-9)$ in the original game. So e.g.\ receiving card 7 correponds to arriving at $8{:}40$, receiving card 8 corresponds to arriving at $8{:}50$, and receiving card 9 corresponds to arriving at $9{:}00$. The results in Fig.~\ref{fig:dis} are very similar to the results of the original version of the game, Fig.~\ref{fig:1}. The curve has the same shape, and with a slope that is most similar to the DTU experiments (which makes sense, as here the participants are also students in computer science and AI). The choices at 6 ($8{:}30$) are more than $90\%$ white (canteen), and the choices at 9 ($9{:}00$) are more than $90\%$ black (office), similar to the DTU1 experiments. The choices at 8 ($8{:}50$) are around $20\%$ white (canteen), which is lower than for any of the original experiments, suggesting a potentially better understanding of the risk of miscoordination. Alternatively, it might be due to the fact that in this version of the game, miscoordination leads to immediately losing all earnings, so the penalty of miscoordination is even clearer and higher in this version of the game (this was a deliberate choice in our game design, in order to make sure that the observed results of the original game were not due to unawareness of the high penalty of miscoordination).% The certainty estimates in this version of the game are also very similar to the original version, see Figure
+Fig.~\ref{fig:dis} shows the results for the alternative version of the game conducted at DIS, where players are dealt cards with numbers from 2 to 10, and choose either a black or a white stones (cf.\ Section~\ref{sect:experimental-design}). Choosing a white stone corresponds to choosing canteen in the original version of the game, and getting a card with the number $n$ corresponds to arriving at $9{:}00+00{:}10(n-9)$ in the original game. So e.g.\ receiving card 7 correponds to arriving at $8{:}40$, receiving card 8 corresponds to arriving at $8{:}50$, and receiving card 9 corresponds to arriving at $9{:}00$. The results in Fig.~\ref{fig:dis} are very similar to the results of the original version of the game, Fig.~\ref{fig:1}. The curve has the same shape, and with a slope that is most similar to the DTU experiments (which makes sense, as here the participants are also students in computer science and AI). The choices at 6 ($8{:}30$) are more than $90\%$ white (canteen), and the choices at 9 ($9{:}00$) are more than $90\%$ black (office), similar to the DTU1 experiments. The choices at 8 ($8{:}50$) are around $20\%$ white (canteen), which is lower than for any of the original experiments, suggesting a potentially better understanding of the risk of miscoordination. Alternatively, it might be due to the fact that in this version of the game, miscoordination leads to immediately losing all earnings, so the penalty of miscoordination is even clearer and higher in this version of the game (this was a deliberate choice in our game design, in order to make sure that the observed results of the original game were not due to unawareness of the high penalty of miscoordination).% The certainty estimates in this version of the game are also very similar to the original version, see Figure
 %~zref{fig:dis_certainties} 
 %@@@fix this@@@ in  \nameref{supplementary_material}.
 %The only difference is that the participants in the alternative version of the game are more likely to choose white stones (canteen) when receiving cards with numbers 8 and 9, compared to the original version of the game. This is likely due to the higher payoff for choosing white stones when receiving cards with numbers 8 and 9 in the alternative version of the game, compared to the original version of the game.
@@ -270,7 +366,7 @@ although some realized during the interview that such a  strategy can never guar
 \section{Discussion}\label{discussion}
 Let us try to analyse the experimental results in terms of the depth of knowledge of the participants. The highest payoff is achieved when successfully coordinating into the canteen before 9:00. With the aim of achieving the highest possible payoff, each participant can be expected to consider her own arrival time and try to assess whether there is still time to meet in the canteen. When a participant arrives strictly before 9:00, i.e.\ at $8{:}50$ or earlier, she has private knowledge that she arrives sufficiently early to go to the canteen. If participants only make choices based on their private knowledge, we should then expect participants to always go to the canteen at $8{:}50$. This is not what we see, cf.\ Fig.~\ref{fig:1}. Thus, other considerations in addition to the player's private knowledge must play a role in their decision making.
 
-When both participants know they arrived before 9:00, they have shared knowledge of having arrived in time for going to the canteen. This happens for any arrival pair $(t_1,t_2)$ with $t_i \leq 8{:}50$, $i=1,2$ (where an \emph{arrival pair} $(t_1,t_2)$ denotes that player $1$ arrives at time $t_1$ and player $2$ at time $t_2$, see Appendix~\ref{appendix:formal} for further details). Note that for an arrival pair $(8{:}50,8{:}40)$, there is shared knowledge of there being sufficient time to go to the canteen, but only player $2$ knows this fact: Player $2$ knows that also player $1$ must have arrived before 9{:}00, but player $1$ doesn't know this about player $2$. In other words, when a player arrives at $8{:}50$, that player considers it possible that there is shared knowledge of there being sufficient time for a cup of coffee in the canteen, but only if arriving at $8{:}40$ or before will that player \emph{know} there to be shared knowledge (to depth 1). When arriving at $8{:}30$ or before, the player additionally knows there to be shared knowledge to depth 2. We illustrate this in Fig.~\ref{fig:indistinguish}. Note that in general, if a player arrives at time $8{:}50-0{:}10n$, $n>0$, then that player knows that there is $n$th-order shared knowledge, but the player doesn't know there to be $(n+1)$st-order shared knowledge. This follows a similar pattern as the mountain trekking example, except here the depth of shared knowledge is determined by how early ahead of 9:00 the agents arrive, rather than how many messages have successfully been delivered. No number of messages was sufficient to achieve common knowledge in the mountain trekking example. We similarly get that no arrival time is sufficiently early to establish common knowledge of having sufficient time to meet for coffeee in the canteen. 
+When both participants know they arrived before 9:00, they have shared knowledge of having arrived in time for going to the canteen. This happens for any arrival pair $(t_1,t_2)$ with $t_i \leq 8{:}50$, $i=1,2$ (where an \emph{arrival pair} $(t_1,t_2)$ denotes that player $1$ arrives at time $t_1$ and player $2$ at time $t_2$, see Section~\ref{sec:formal-analysis} for further details). Note that for an arrival pair $(8{:}50,8{:}40)$, there is shared knowledge of there being sufficient time to go to the canteen, but only player $2$ knows this fact: Player $2$ knows that also player $1$ must have arrived before 9{:}00, but player $1$ doesn't know this about player $2$. In other words, when a player arrives at $8{:}50$, that player considers it possible that there is shared knowledge of there being sufficient time for a cup of coffee in the canteen, but only if arriving at $8{:}40$ or before will that player \emph{know} there to be shared knowledge (to depth 1). When arriving at $8{:}30$ or before, the player additionally knows there to be shared knowledge to depth 2. We illustrate this in Fig.~\ref{fig:indistinguish}. Note that in general, if a player arrives at time $8{:}50-0{:}10n$, $n>0$, then that player knows that there is $n$th-order shared knowledge, but the player doesn't know there to be $(n+1)$st-order shared knowledge. This follows a similar pattern as the mountain trekking example, except here the depth of shared knowledge is determined by how early ahead of 9:00 the agents arrive, rather than how many messages have successfully been delivered. No number of messages was sufficient to achieve common knowledge in the mountain trekking example. We similarly get that no arrival time is sufficiently early to establish common knowledge of having sufficient time to meet for coffeee in the canteen. 
 
 
 The participants seem to clearly be able to distinguish between private and shared knowledge, which is supported by their significantly different choices at $8{:}50$ and $8{:}40$ (see again Fig.~\ref{fig:indistinguish}). However, it is less clear whether they are able to robustly distinguish different levels of shared knowledge, and whether they are able to distinguish that from common knowledge. Indeed, most participants relatively robustly choose the canteen at $8{:}40$ and any time before that, despite the difference in depth of shared knowledge in those possible arrival times. The certainty estimates are however slowly decreasing from $8{:}10$ to $8{:}50$ in all three experiments (see Fig.~\ref{fig:certain}), showing that the participants are not completely ignorant to the differences. This could suggest that many participants believe that it is less safe to go to the canteen based on $n$th-order shared knowledge than $(n+1)$st-order shared knowledge. Very few seem to draw the conclusion that it is never safe to go to the canteen, or, if they do, they at least don't expect the other player to be able to draw the same conclusion. 
@@ -280,7 +376,7 @@ Why do participants not regard earlier office choices as viable options? Why do 
 One might also speculate that the players suffer from a 
 computational overload from the complexity of the game's rules and payoff structure. While this may be a problem, we do not think it has much significance for the following reasons. If computational overload was sufficient to distract our participants, we might expect more varied suboptimal choices. While we do see some bluntly irrational choices of canteen at 9:00 (given the rules and payoff structure), the vast majority choose office at 9:00 and 9:10, and canteen at earlier arrival times, with many still choosing office at 8:50. Besides this, we see participants be much less certain of their canteen choices at 8:50 or 8:40 than at earlier arrival times. 
 
-Another reason for not considering earlier office choices as viable may be that while the optimality of an all-office strategy are understood, the participants do not believe that this is common knowledge, and hence they do not rely on the other participants to choose the same strategy. That is, they either think their co-player does not realize there is no safe cut-off, or that their co-player thinks this about them, and so on. In this way, the strategic reasoning involved becomes akin to the Keynesian beauty contest~\cite{keynes1936general,nagel1995unraveling}. Under this assumption, we should not necessarily expect participants to play an all-office strategy, since that is only proven optimal when assuming there to be common knowledge of perfect rationality (see Appendix~\ref{appendix:formal}). A possible alternative strategy may be the following mixed strategy: 1) always go to the canteen before $8{:}50$, 2) always go to the office after $8{:}50$, and 3) go to the canteen with probability $0.5$ at $8{:}50$. If both players follow this strategy, the arrival time combinations $8{:}40/8{:}50$ and $8{:}50/9{:}00$ will then coordinate $50\%$ of the time, matching well with what we observe in Fig.~\ref{fig:miscoordinations}. If this is the strategy followed, and if players assume their co-players to follow the same strategy, they should also be aware of the $50\%$ probability of miscoordination at $8{:}50$. In Fig.~\ref{fig:certain}, we indeed see a much lower coordination certainty estimate at 8:50. However, if players were indeed playing this strategy and assuming their co-players to do the same, their certainty estimates ought to be even much lower at 8{:}50. % TODO: TSN: This wording is a bit confusing to me
+Another reason for not considering earlier office choices as viable may be that while the optimality of an all-office strategy are understood, the participants do not believe that this is common knowledge, and hence they do not rely on the other participants to choose the same strategy. That is, they either think their co-player does not realize there is no safe cut-off, or that their co-player thinks this about them, and so on. In this way, the strategic reasoning involved becomes akin to the Keynesian beauty contest~\cite{keynes1936general,nagel1995unraveling}. Under this assumption, we should not necessarily expect participants to play an all-office strategy, since that is only proven optimal when assuming there to be common knowledge of perfect rationality (see Section~\ref{sec:formal-analysis}). A possible alternative strategy may be the following mixed strategy: 1) always go to the canteen before $8{:}50$, 2) always go to the office after $8{:}50$, and 3) go to the canteen with probability $0.5$ at $8{:}50$. If both players follow this strategy, the arrival time combinations $8{:}40/8{:}50$ and $8{:}50/9{:}00$ will then coordinate $50\%$ of the time, matching well with what we observe in Fig.~\ref{fig:miscoordinations}. If this is the strategy followed, and if players assume their co-players to follow the same strategy, they should also be aware of the $50\%$ probability of miscoordination at $8{:}50$. In Fig.~\ref{fig:certain}, we indeed see a much lower coordination certainty estimate at 8:50. However, if players were indeed playing this strategy and assuming their co-players to do the same, their certainty estimates ought to be even much lower at 8{:}50. % TODO: TSN: This wording is a bit confusing to me
  These certainty estimates also ought to be lower if we assume that players are aware of the possibility of their co-players not being perfectly rational and their chosen strategy hence to be somewhat unpredictable. 
 
 
@@ -523,216 +619,41 @@ Using a generalized linear mixed-effects model with the arrival time and the thr
 
 
 \section{Payoffs and Penalties} \label{appendix:payoffs}
+
+\tobo{This has to be fixed. Now it's about the DTU experiments.}
+
  All MTurk players finishing the game were paid a participation fee of \$2. In addition, a bonus could be earned if players did well. Before the game started, the bonus was set to \$10 for all participants. After each round, the bonus was reduced by a personal penalty, depending on the two players' choices. Penalties are calculated using a logarithmic scoring rule and by ordering them to be minimized by successful coordinations into the canteen. Penalties are maximized by any type of miscoordination or forbidden choice (i.e.\ going to the canteen at 9:00 or later). Office coordinations are designed to have larger penalties than canteen coordinations, but smaller penalties than miscoordinations in order to make sure that coordination remains the main objective of the game. Penalties are defined as negative utility values in the following way. First, we define the chosen action $a_i$ by player $i$, $i=1,2$, to take binary values encoding the canteen option ($a_i=0$) and the office option ($a_i=1$), and define their respective certainty estimates $e_i \in \{0.5, 0.625, 0.75, 0.875, 0.99\}$. We can then express the utility $u$ received by player $1$ as $u(e_1, a_1, a_2) = (1-|a_1-a_2| + a_1a_2)ln(e_1) + 2|a_1-a_2|ln(1-e_1)$, and symmetric for player 2. If any of the players choose the canteen at 9:00 or after, the utility becomes $u(e_1,a_1,a_2) = 2ln(1-e_1)$ for player 1 (and symmetric for player 2), corresponding to a miscoordination. As an example, imagine player 1 arrives at $8{:}40$ and choses the canteen, $a_1=0$. She estimates the probability that her colleague also will to go to the canteen to ``somewhat certain'', $e_1=0.75$. If her colleague indeed chooses the canteen, $a_2=0$, her utility will be $u(e_1,a_1,a_2) = ln(e_1) = -0.29$, but if her prediction proves false and her colleague chooses the office instead, her utility will be $u(e_1,a_1,a_2) = 2ln(1-e_1)=-2.77$. If she goes to the office just like her colleague, her utility is $u(e_1,a_1,a_2) = 2ln(e_1)=-0.58$. It should be noted that the logarithmic scoring rule used here is strictly proper. It is therefore not surprising that we find a good match between estimates and actual choices at arrival times different from those that are prone to miscoordinations, as seen in Fig.~\ref{fig:certain}, indicating that loss minimization remained a central concern and that participants made their choices and estimates as honestly as possible \cite{good1992rational, seidenfeld1985calibration, palfrey2009eliciting}.
 
-\section{Formal Analysis} \label{appendix:formal}
-We now give a detailed formal analysis of the game. We want to keep things as general as possible, so we don't assume a particular payoff structure, but any payoff structure satisfying certain constraints, and we want to consider arbitrary strategies, also mixed ones. This makes the analysis a bit non-trivial, although the underlying intuitions are rather straightforward. We of course haven't expected our human subjects to have made a deep analysis corresponding to the one below before starting to play the game. That should also not be necessary: The crucial aspect is to realize that there is no time point at which it is safe to go to the canteen (and hence avoid the high penalty), and this only requires to reason that 8{:}50 is not safe, and that then also 8{:}40 is not safe, and that then also... etc. What we do below is just to verify in a generalised setting that this reasoning is indeed formally correct and game theoretically valid and acting according to it leads to the highest expected payoff.  
-
-The game can be represented as a game with three players, \emph{nature}, \emph{player 1} and \emph{player 2}. Nature is the player that initially decides the arrival times of player 1 and 2. Then player 1 and 2 are each informed of their own arrival time, and each have to choose among two actions: $o$ for going to the office and $c$ for going to the canteen. Based on the choice of actions by all three agents, player 1 and 2 receive a payoff. The payoff for player 1 is always equal to the payoff for player 2 (common payoff game). We  disregard the certainty estimates for now. The action choice of nature can be represented as an \emph{arrival pair} ${\bf t} = (t_1,t_2)$ consisting of the arrival time $t_1$ for player 1 and $t_2$ for player 2. Any arrival pair $\bf t$ has to satisfy that  $| t_1 - t_2 | = 0{:}10$. In our specific version of the game, we additionally have the restriction that $8{:}10 \leq t_i \leq 9{:}10$ for $i = 1,2$. The analysis of optimal strategies however doesn't depend on the exact arrival times available, so we will make things a bit more general and only assume that there is an earliest arrival time $\tmin$ and a latest arrival time $\tmax$, and that $\tmin \leq 8{:}50$ and $\tmax \geq 9{:}00$. Since we are counting in tens of minutes, by slight abuse of language we will call an arrival time \emph{even} if it is of the form $9{:}00+0{:}20x$ for some integer $x$, and \emph{odd} if it is of the form $9{:}00+0{:}10+0{:}20x$. The game then naturally splits into two disjoint subgames: in one of these subgames, player 1 always arrives at an odd time, and player 2 at an even time; 
-%arrives at a time $\tmin+20x$ for some $x \geq 0$ and player 2 arrives at a time $\tmin+20x+10y$ for some $y \in \{-1,1\}$. 
- in the other subgame, the arrival time of the two players are reversed. The two subgames are disjoint in the sense that it is always common knowledge among the players which of the two arrived at an even time. We can hence restrict focus to one of the two subgames. We will pick the subgame where player 1 arrives at an odd time. To simplify further, we can without loss of generality assume that both $\tmin$ and $\tmax$ are also odd times. All reasoning performed in the following generalises immediately to the other subgame and to other values of $\tmin$ and $\tmax$. 
- 
-We let $T$ denote the set of arrival times and $\bf T$ the set of arrival pairs.  
-The game starts by nature choosing an element $\mathbf{t} \in \bf T$. Nature is not a strategic player, so we assume that $\bf t$ is chosen uniformly at random, which is exactly how $\bf t$ is chosen in our experiments. The participants do not know that the arrival times are chosen uniformly at random, as this is left implicit in the description of the game. The following analysis of optimal strategies in the game could potentially change if arrival times were chosen according to a highly skewed probability distribution.
-
-When nature has chosen its action ${\bf t} \in \bf T$ and player 1 and 2 have chosen their actions $a_1$ and $a_2$, player 1 and 2 receive their payoff, which we denote $u_\mathbf{t}(a_1,a_2)$ (the utility resulting from player 1 choosing $a_1$ and player 2 choosing $a_2$ given that nature played $\bf t$). We don't need to make any assumptions regarding the exact utility values (payoff values), except that successful coordination into the canteen before $9{:}00$, denoted $u_\mathit{c}$, is always better than successful coordination into the offices, denoted $u_\mathit{o}$, which again is always better than being miscoordinated, denoted $u_\mathit{m}$. Hence we suppose given fixed utility values $u_\mathit{c} > u_\mathit{o} > u_\mathit{m}$ such that for all ${\bf t} = (t_1,t_2) \in {\bf T}$,  $u_{\bf t}(o,o) = u_\mathit{o}$, $u_{\bf t}(o,c) = u_{\bf t}(c,o) = u_\mathit{m}$ and 
-\[
-u_{\bf t}(c,c) = 
-\begin{cases}
-   u_\mathit{c} &\text{if $t_1,t_2 < 9{:}00$} \\
-   u_\mathit{m} &\text{otherwise}
-\end{cases}
-\]
- % such that 
-%Hence, we put the following constraints on the utility function, for all  ${\bf t} = (t_1,t_2) \in \bf T$,
-%\begin{enumerate}
-%   \item[(U1)] $u_\mathbf{t}(o, o) > u_\mathbf{t}(c,o) = u_\mathbf{t}(o,c)$.
-%   \item[(U2)] If $t_1,t_2 < 9{:}00$ then $u_\mathbf{t}(c,c) > u_\mathbf{t}(o, o)$ else $u_\mathbf{t}(c,c) = u_\mathbf{t}(c,o) = u_\mathbf{t}(o,c)$.
- %\end{enumerate}
-
-A \emph{strategy} % for player $i$, $i =1,2$,
- is a mapping from arrival times to actions, that is, 
- %a probability distribution over actions, that is,
-   a mapping $s: T \to \{c,o\}$. 
-   %    \Pi(\{c,o\})$ where $\Pi(X)$ denotes the set of probability distributions over $X$~\cite{shoham2008multiagent}. 
-%   Hence, for each $t \in T$,
-   % and each $x \in \{c,o\}$,  $s(t)(x)$ denotes the probability of choosing $x$ at arrival time $t$. 
-  % $s(t)$ is the chosen action at time $t$.
- Normally one would define two strategies, one for each player. That is however not necessary in our game. By assumption, player 1 can only observe odd arrival times, so if $t$ is odd, $s(t)$ denotes the strategic choice of player 1 at $t$, otherwise of player 2 at $t$. In this way $s$ encodes a \emph{strategy profile} (a strategy for each player). Since each player only observe their own arrival time, their strategic choice can only depend on their observed arrival time, which is why $s$ is a mapping from $T$ rather than from $\bf T$.   
-%A strategy for $i$ simply determines which action $i$ will choose given the arrival pair. 
-%Each agent only observes her own arrival time, that is, any two arrival pairs $\mathbf{t}$ and $\mathbf{t}'$ with $t_i = t'_i$ will be indistinguishable to player $i$, $i=1,2$. This immediately leads to the following formal definition of the indistinguishability relation $\sim_i$ for player $i$: $\mathbf{t} \sim_i \mathbf{t}'$ iff $t_i = t'_i$. We need to require the strategy of each player to be \emph{uniform}, that is, any two arrival pairs that are indistinguishable by that player should be mapped to the same action: if $\mathbf{t} \sim_i \mathbf{t'}$ then $s_i(\mathbf{t}) = s_i(\mathbf{t'})$. Due to the uniformity condition, we can allow ourselves to overload the meaning of the symbol $s_i$ and write $s_i(t_i)$ as an abbreviation of $s_i(t_1,t_2)$ for $i=1,2$. 
-
-Note that the defined strategies are memoryless (Markov strategies), that is, a player's choice only depends on the observed arrival time in the current round, not the history of arrival times and chosen actions in earlier rounds. Human players playing the game should not be expected to necessarily play memoryless strategies, as they might seek to adapt to the observed strategy of the other player. However, since it is a repeated game (every round is a new instance of the same game), perfectly rational players playing the game for a sufficient number of rounds should converge to an optimal memoryless strategy. We will leave further discussion of history-dependent strategies and focus on the optimal memoryless strategies in the following.
 
 
+\section{Proofs of the Lemmas}\label{app:lemma-proofs}
 
-%Given strategies $s_1$ and $s_2$, the pair ${\bf s} = (s_1,s_2)$ is called a \emph{strategy profile}. Given an arrival pair ${\bf t} = (t_1,t_2)$, we use $\mathbf{s}(\mathbf{t})$ as a shorthand for $(s_1(t_1), s_2(t_2))$. Hence $\mathbf{s}(\mathbf{t})$ denotes the probability distribution over choices made by players 1 and 2 when their strategies are given by $\mathbf{s}$ and their arrival times are given by $\mathbf{t}$.
-%We know that player 1 always arrives at odd times, so we can take ${\bf s}(t)$ to denote $s_1(t)$ when $t$ is odd and $s_2(t)$ when $t$ is even. So ${\bf s}(t)$ is the probability distribution of choices when observing $t$ by the player who observes it. 
-
-The payoff of a strategy $s$ at an arrival pair $(t_1,t_2)$ is then defined as $u_{(t_1,t_2)}(s) = u_{(t_1,t_2)} (s(t_1),s(t_2))$.  
-% follows~\cite{shoham2008multiagent}:
-%\[
-%u_{(t_1,t_2)}(s) := 
-%\sum_{(x,y) \in \{o,c\}^2} s(t_1)(x) \cdot s(t_2)(y) \cdot u_{(t_1,t_2)}(x,y) 
-%\]
-%In words: We take the weighted sum of the possible utilities received at $(t_1,t_2)$, with the weight of each utility being the probability of receiving this utility---where we note that the probability that player 1 chooses $x$ and player 2 chooses $y$ at $(t_1,t_2)$ is expressed by $s(t_1)(x) \cdot s(t_2)(y)$. 
-%We will use $u_\mathbf{t}(\mathbf{s})$ as an abbreviation of $u_\mathbf{t}(\mathbf{s}(\mathbf{t}))$, i.e., $u_\mathbf{t}(\mathbf{s})$ is the expected utility received by player 1 and 2 when they play by strategy profile $\mathbf{s}$ in the game with arrival pair $\mathbf{t}$. 
-The \emph{expected utility} $EU(s)$ of a strategy $s$ is the average of the payoffs~\cite{shoham2008multiagent}:
-\[
- EU(s) = \frac{1}{|  {\bf T} |} \sum_{{\bf t} \in \bf T} u_\mathbf{t}(s). %  \cdot P({\bf t}).
-\]
-Note again that player 1 and 2 get the same payoff (common-payoff game), so there is only one expected utility value to be computed. A strategy $s'$ \emph{Pareto dominates} another strategy $s$ if $EU(s') > EU(s)$ \cite{shoham2008multiagent}.
-A strategy is \emph{Pareto optimal} if there does not exist another strategy dominating it. %A strategy profile ${\bf s}'$ \emph{weakly Pareto dominates} another strategy profile $\bf s$ if $EU({\bf s}') \geq EU({\bf s})$. 
-The game is cooperative (between player 1 and 2), so both players should seek to play a Pareto optimal strategy. Also, since it is a common-payoff game, all Pareto optimal strategies have the same expected utility~\cite{shoham2008multiagent}. 
-
-Note also that our strategies are pure. To make things as general as possible, one would normally also consider mixed strategies, i.e., probability distributions over strategies (or, equivalently, mappings of arrival times into probability distributions over actions).  However, that is not necessary here as our game is a common payoff game. As explained in~\cite{leyton2022essentials}, common payoff games always have at least one pure Pareto optimal strategy. Furthermore, any Pareto optimal mixed strategy will be a combination of pure Pareto optimal strategies. 
-%a mixed strategy will be Pareto optimal if and only if it is a combination of pure Pareto optimal strategies. The 'if' direction of this statement is trivial, since we already mentioned that all Pareto optimal strategies have the same expected utility. For the 'only if' direction, note that if a mixed strategy gives a positive probability to choosing some particular pure strategy, then that pure strategy must have maximal expected utility among the choices given positive probability, since @@@ 
-%all mixed Pareto optimal strategies will be combinations of pure Pareto optimal strategies. 
-To see the latter, suppose, for $i=1,2$, that player $i$ has a mixed strategy $m_i \in \Pi(S_i)$, where $S_i$ is the set of possible pure strategies of player $i$, and $\Pi(X)$ denotes the set of probability distributions over $X$~\cite{shoham2008multiagent} (in our particular game, $S_1$ would assign choices to only the odd arrival times, and $S_2$ to the even). Suppose further that the strategy profile $(m_1,m_2)$ is Pareto optimal. Let $S'_i \subseteq S_i$ denote the subset of strategies that are assigned positive probability in $m_i$. 
-%A pure strategy profile $(s_1,s_2) \in S_1 \times S_2$ is said to have support in $(m_1,m_2)$ if $m_1(s_1) > 0$ and $m_2(s_2) > 0$ (the pure strategy profile is chosen with positive probability). 
-Each pure strategy profile $(s_1,s_2) \in S'_1 \times S'_2$ has an expected utility. Consider a pure strategy profile $(s_1,s_2) \in S'_1 \times S'_2$ that has maximal expected utility among all policy profiles in $S'_1 \times S'_2$. Suppose there exists another strategy profile $(s'_1,s'_2) \in S'_1 \times S'_2$ with strictly lower expected utility. If that's the case, then the pure strategy profile $(s_1,s_2)$ has higher expected utility than the mixed strategy profile $(m_1,m_2)$, which contradicts the assumption. Hence all strategy profiles $(s'_1,s'_2) \in S'_1 \times S'_2$ must have the same expected utility, hence all be pure Pareto optimal strategies. This means that we can focus on finding pure Pareto optimal strategies, since any potential Pareto optimal mixed strategies will be a combination of such Pareto optimal pure strategies.   
-
-
-%Define subsets of arrival pairs $T_1, T_2 \subseteq T$ by:
-%\[
-%  \begin{array}{l}
-%  T_1 = \{ (8{:}10 + 20x, 8{:}20 + 20y) \in T \mid  y \leq x \leq y+1 \} \\
-%  T_2 = \{ (8{:}20 + 20y, 8{:}10 + 20x) \in T \mid  y \leq x \leq y+1 \}
- % \end{array}
-%\]
-%Note that $T_1$ and $T_2$ are disjoint and that $T = T_1 \cup T_2$. We hence get, for any strategy profile $\bf s$,
-%\begin{equation}\label{equation:eu-split1}
-% EU({\bf s}) = \frac{1}{| T |} \sum_{{\bf t} \in T} u_\mathbf{t}(\mathbf{s}) = \frac{1}{|T|} \sum_{i \in \{1,2\} } \sum_{{\bf t} \in T_i} u_\mathbf{t}(\mathbf{s})
-%\end{equation}
-%Given a strategy profile $\mathbf{s}$, we let $\mathbf{s} \upharpoonright T_i$ be the restriction of $\mathbf{s}$ to $T_i$, that is, $\mathbf{s} \upharpoonright T_i$ is as $\mathbf{s}$ except it is only defined on the arrival pairs in $T_i$. So $\mathbf{s} \upharpoonright T_i$ is the strategy profile for the subgame in which only the arrival pairs in $T_i$ can be chosen. We can now rewrite formula (\ref{equation:eu-split1}) as
-%\begin{equation}\label{equation:eu-split2}
-% EU({\bf s}) = \frac{1}{| T |} \sum_{{\bf t} \in T} u_\mathbf{t}(\mathbf{s}) = \frac{1}{|T|}
-%\sum_{i \in \{1,2\}}
-%  \sum_{{\bf t} \in T_i} u_\mathbf{t}(\mathbf{s}  \upharpoonright T_i)
-%\end{equation}
-%Note that there exists no $\mathbf{t} \in T_1$, $\mathbf{t}' \in T_2$ and $i\in \{1,2\}$ such that $\mathbf{t} \sim_i \mathbf{t'}$. Hence the strategy profile $\mathbf{s} \upharpoonright T_1$ can be chosen completely independently of the strategy profile $\mathbf{s} \upharpoonright T_2$. Using formula (\ref{equation:eu-split2}) it then follows that a strategy profile $\mathbf{s}$ is Pareto optimal in the full game if and only if each of the strategy profiles $\mathbf{s} \upharpoonright T_1$ and $\mathbf{s} \upharpoonright T_2$ are Pareto optimal on the subgames with arrival pairs only in $T_1$ and $T_2$, respectively. When looking for Pareto optimal strategy profiles in the game, we can hence look for Pareto optimal strategy profiles on each of the two subgames independently (essentially the game consists of two disjoint subgames). Note also that the two games are completely symmetric, since $(t_1,t_2) \in T_1$ if and only if $(t_2,t_1) \in T_2$. Hence the two subgames necessarily have the exactly the same strategy profiles up to symmetry (swapping the roles of player 1 and 2). It is hence sufficient to only investigate Pareto optimal strategies for one of these subgames, say the subgame with arrival pairs in $T_1$.
-We will now try to determine the possible candidates for being Pareto optimal strategies. %profiles. %We do this by iteratively removing strategy profiles that are not Pareto optimal.
-\begin{lemma}\label{lemma:no-canteen-at-nine}
-%Going to the canteen at $9{:}00$ or after can never be part of a Pareto optimal strategy. More precisely: 
-%No strategy $s$ with $s(t)(c) > 0$ for some %$i \in \{1,2\}$ and
-%$t \geq 9{:}00$  can be Pareto optimal.
-If a strategy $s$ is Pareto optimal then $s(t) =o$ for all $t \geq 9{:}00$.
-\end{lemma}
-\begin{proof}
-We prove the contrapositive. Consider a strategy $s$ with $s(t) = c$ for some $t \geq 9{:}00$. We can assume $t$ to be odd, the other case being proved similarly. This implies $t \geq 9{:}10$.
-% $i\in \{1,2\}$ and
-%some ${\bf t} \in T$ with $t_{i} \geq 9{:}00$. 
-%We only consider the case of $i=1$, the case of $i=2$ being proved similarly. Then we have $s_1(t_1)(c) > 0$ and $t_1 = 9{:}10+20x$ for some $x$ (recall that we have restricted attention to the subgame in which player 1 arrives at an odd time). 
-Now define a strategy $s'$ which is identical to $s$ except $s'(t') = o$ for all $t' \geq 9{:}00$ (meaning that for arrival times at $9{:}00$ or after, both agents go to the office).  We want to show that $s'$ Pareto dominates $s$, implying that $s$ is not Pareto optimal. First note that
-%\[
-%  \begin{array}{rll}
- $u_{(t,t+0{:}10)}(s') = u_o$
- by definition of $s'$.
- %  &\text{def.\ of $\mathbf{s'}$} \\
-%   	&> u_{(9{:}10+20x,9{:}00+20x)}(c,\cdot) &\text{by constraint U2} \\
-%	&= u_{(9{:}10+20x,9{:}00+20x)}({\bf s}), \\ 
-%  \end{array}
-%\]
-For this arrival pair, it is impossible to receive the utility $u_c$, so $u_o$ is the highest possible payoff for this arrival pair. 
-%By constraint U1 and U2, the $(o,o)$ choice has a strictly better payoff than any other choice for this arrival pair. 
-Hence any strategy not specifying $(o,o)$ at this arrival pair 
-%Hence any strategy that doesn't unconditionally specify $(o,o)$ at this arrival pair 
-will have a strictly lower (expected) payoff. Now note that since $s(t) = c$, then $s$ does \emph{not} specify $(o,o)$ at $(t,t+0{:}10)$, and hence we get 
-%Hence, in particular, the strategy profile $\mathbf{s}$ that has ${\bf s}(9{:}10+20x)(c) > 0$ will have strictly lower payoff, so 
-$u_{(t,t+0{:}10)}(s') > u_{(t,t+0{:}10)}(s)$. %where the last equality follows from $s_1(9{:}10+20x) = s_1(t_1) =  c$. 
-This proves the existence of an arrival pair for which $s'$ has a strictly higher utility than $s$. To prove $EU(s') > EU(s)$, we hence only need to prove that $u_\mathbf{t'}(s') \geq u_\mathbf{t'}(s)$ for all $\mathbf{t'} = (t'_1,t'_2) \in \bf T$. When $t'_1,t'_2 < 9{:}00$ this is trivial, as we then have $s'(t'_i) = s(t'_i)$ by definition of $s'$. When $t'_j \geq 9{:}00$ for some $j$, $s'(t'_j) = o$ by definition.
-% of $s'$ necessarily assign the same or higher probability to $o$ than $s$. 
-%Note that $u_{\bf t'}(s)$ is either $u_o$ or $u_m$. 
-If $u_{\bf t'}(s) = u_m$, we immediately get $u_{\bf t'}(s') \geq u_{\bf t'}(s)$, since $u_m$ is the lowest payoff. If $u_{\bf t'}(s) = u_o$ then also $u_{\bf t'}(s') = u_o$, since $s'$ has an $o$ in all the places where $s$ has. 
-% In $s'$, we have potentially replaced some $c$ choices by $o$ choices, but never the other way around, so $u_{\bf t'}(s')$ can never be  
-%This means that the probability of the $(o,o)$ choice will either increase or stay unchanged ($s'$ never gives higher probability to choosing $c$ than $s$ does), and hence, again by U1 and U2, $u_\mathbf{t'}(s') \geq u_\mathbf{t'}(s)$.
+\begin{proof}[Proof of Lemma~\ref{lemma:no-canteen-at-nine}]
+We prove the contrapositive. Consider a strategy profile $\sigma$ with $\sigma(n) = r$ for some $n \geq \ncut$. We can assume $n$ to be odd, the other case being proved similarly. 
+%This implies $n \geq \ncut + 1$.
+Now define a strategy profile $\sigma'$ which is identical to $\sigma$ except $\sigma'(n') = s$ for all $n' \geq \ncut$.  We want to show that $\sigma'$ strictly dominates $\sigma$, implying that $\sigma$ is not optimal. First note that
+ $u_{(n,n + 1)}(\sigma') = \umid$
+ by definition of $\sigma'$.
+For this number pair, it is impossible to receive the utility $\umax$, so $\umid$ is the highest possible payoff for this pair. 
+Hence any strategy profile not specifying $(s,s)$ at this number pair 
+will have a strictly lower (expected) payoff at this pair. Since $\sigma(n) = r$, $\sigma$ does \emph{not} specify $(s,s)$ at $(n,n + 1)$, and hence we get 
+$u_{(n,n + 1)}(\sigma') > u_{(n,n + 1)}(\sigma)$.  
+This proves the existence of a number pair for which $\sigma'$ has a strictly higher utility than $\sigma$. To prove $U(\sigma') > U(\sigma)$, we hence only need to prove that $u_\mathbf{n'}(\sigma') \geq u_\mathbf{n'}(\sigma)$ for all $\mathbf{n'} = (n'_1,n'_2) \in N$. When $n'_1,n'_2 < \ncut$ this is trivial, as we then have $\sigma'(n'_i) = \sigma(n'_i)$ by definition of $\sigma'$. When $n'_j \geq \ncut$ for some $j$, $\sigma'(n'_j) = s$ by definition.
+If $u_{\bf n'}(\sigma) = \umin$, we immediately get $u_{\bf n'}(\sigma') \geq u_{\bf n'}(\sigma)$, since $\umin$ is the lowest payoff. If $u_{\bf n'}(\sigma) = \umid$ then also $u_{\bf n'}(\sigma') = \umid$, since $\sigma'$ has an $s$ in all the places where $\sigma$ has. 
 \end{proof}
 
-\begin{lemma}\label{lemma:no-c-after-o}
-Let $s$ be a Pareto optimal strategy. For all arrival times $t$, if $s(t) = o$ then $s(t+0{:}10) = o$.
-%If a Pareto optimal strategy $s$ has $s(t)(o) > 0$ for some $t$, then $s(t+10)(o) < \frac12$.
-%Assume $s(t)(o) > 0$ and $s(t+10)(c) \geq \frac{1}{2}$ for some strategy $s$ and arrival time $t$. Then $s$ is not Pareto optimal.
-\end{lemma}
-\begin{proof}
-We prove the contrapositive.
-Suppose $s$ is a strategy with $s(t) = o$ and $s(t+0{:}10) = c$ for some $t$. We need to prove that then $s$ is not Pareto optimal, i.e., we need to find a strategy $s'$ that  Pareto dominates $s$. %We only consider the case $i=1$, the case of $i=2$ being symmetric. 
-%Then we have $s_1(t)(o) >0$ and $s_2(t+10)(c) \geq \frac{1}{2}$.  
-If $s(t') = c$ for some $t' \geq 9{:}00$, the existence of a strategy dominating $s$ follows
-immediately from Lemma~\ref{lemma:no-canteen-at-nine}. We can hence in the following assume that $s(t') = o$ for all $t' \geq 9{:}00$.  Since $s(t+0{:}10) = c$, we can thus also conclude that $t + 0{:}10 < 9{:}00$.
-Now define $s'$ to be identical to $s$ except that we let $s'(t') = c$ for all $t' \leq t$.
-%\[
-%  \begin{array}{ll}
-%    s'_1(t-20x)(c) = 1 &\text{for } x \geq 0 \\
-%    s'_2(t-10-20y)(c) = 1 &\text{for } y \geq 0,
-%  \end{array}
-%\]
-%recalling that we are only considering arrival pairs in $T$. 
-We want to show that $EU(s') > EU(s)$. First consider the arrival pair $\mathbf{t} = (t,t+0{:}10)$. We immediately get $u_{\bf t}(s') = u_c > u_m = u_{\bf t}(s)$.
-%Then, by definition of expected payoff, $u_{\bf t}(s) = p q u_o  + (p(1-q) + (1-p)q) u_m + (1-p)(1-q)u_c$. In $s'$, we have the same but with $p=0$, so $u_{\bf t}(s') =  q u_m + (1-q)u_c$. We then get $u_{\bf t}(s') - u_{\bf t}(s) = p(2q-1) u_m + p(1-q) u_c - pq u_o = p(1-q) u_c - p(1-2q) u_m - pq u_o$. Since $p>0$, this is positive iff $(1-q) u_c - (1-2q) u_m - q u_o$ is. Since $q \leq \frac12$, we have $1-2q \geq 0$. Since $u_o > u_m$, we then get  $(1-q) u_c - (1-2q) u_m - q u_o \geq (1-q) u_c - (1-2q) u_o - q u_o = (1-q) (u_c - u_o)$. Since $q \leq \frac12$ and $u_c > u_o$, this expression is positive, and hence 
-%0.9 uc + 0.8 u_m - 0.9u_o$u_{\bf t}(s') - u_{\bf t}(s) >0 $, as wanted. 
-To prove $EU(s') > EU(s)$, it hence now only remains to prove that $u_{\bf t'}(s') \geq u_{\bf t'}(s)$ for all $\mathbf{t'} = (t'_1,t'_2) \in \bf T$. The only non-trivial case is when $t'_i \leq t$ for some $i$ 
-%either $t'_1 = t - 20x$ for some $x \geq 0$ or $t'_2 = t - 10 - 20y$ for some $y \geq 0$ 
-(in all other cases, $s'(\bf t') = s(\bf t')$). 
-If $t'_i \leq t$ then either we also have $t'_{3-i} \leq t$ or else $t'_i = t$ and $t'_{3-i} = t+ 0{:}10$. The latter case has already been covered, so we only need to consider the case of $t'_1,t'_2 \leq t$. Then $s'(t'_1) = s'(t'_2) = c$, by definition of $s'$, so $u_{\bf t'}(s') = u_c$. Since $u_c$ is the highest possible payoff, we immediately get $u_{\bf t'}(s') \geq u_{\bf t'} (s)$, and we're done.
-%By constraint U1 we get  $u_{\bf t'} (c, c) \geq u_{\bf t'} (s)$, and we're done.
-% Consider first a $\bf t'$ with $t'_2 = t -10- 20y$ for some $y \geq 0$. Then $t'_1 =  t - 20x$ for some $x \geq 0$, and hence $u_{\bf t'}( {\bf s'}) = u_{\bf t'} (c, c)$. 
-%By constraint U1 we have $u_{\bf t'} (c, c) \geq u_{\bf t'} (s)$, and hence $u_{\bf t'}( {\bf s'}) \geq u_{\bf t'} (\bf s)$, as required. Consider instead $\bf t'$ with $t'_1 = t - 20x$ for some $x \geq 0$. Then either $t'_2 = t - 10 -20y$ for some $y \geq 0$ or we have $t'_1 = t$ and $t'_2 = t+10$. Both cases have already previously been covered. This completes the proof.
+\begin{proof}[Proof of Lemma~\ref{lemma:no-c-after-o}]
+It suffices to prove that any strategy profile with $\sigma(n) = s$ and $\sigma(n + 1) = r$ for some $n$ is non-optimal. %We need to prove that then $\sigma$ is not optimal, i.e., we need to find a strategy profile $\sigma'$ that dominates $\sigma$. 
+If $\sigma(n') = r$ for some $n' \geq \ncut$, non-optimality follows
+immediately from Lemma~\ref{lemma:no-canteen-at-nine}. We can hence assume that $\sigma(n') = s$ for all $n' \geq \ncut$.  Since $\sigma(n + 1) = r$, we can thus also conclude that $n + 1 < \ncut$.
+Now define $\sigma'$ to be identical to $\sigma$ except that we let $\sigma'(n') = r$ for all $n' \leq n$.
+We want to show that $U(\sigma') > U(\sigma)$. First consider the number pair $\mathbf{n} = (n,n + 1)$. We immediately get $u_{\bf n}(\sigma') = \umax > \umin = u_{\bf n}(\sigma)$.
+To prove $U(\sigma') > U(\sigma)$, it hence now only remains to prove that $u_{\bf n'}(\sigma') \geq u_{\bf n'}(\sigma)$ for all $\mathbf{n'} = (n'_1,n'_2) \in N$. The only non-trivial case is when $n'_i \leq n$ for some $i$ 
+(in all other cases, $\sigma'(\bf n') = \sigma(\bf n')$). 
+If $n'_i \leq n$ then either we also have $n'_{3-i} \leq n$ or else $n'_i = n$ and $n'_{3-i} = n + 1$. The latter case has already been covered, so we only need to consider the case of $n'_1,n'_2 \leq n$. Then $\sigma'(n'_1) = \sigma'(n'_2) = r$, by definition of $\sigma'$, so $u_{\bf n'}(\sigma') = \umax$. Since $\umax$ is the highest possible payoff, we immediately get $u_{\bf n'}(\sigma') \geq u_{\bf n'} (\sigma)$, and we're done.
 \end{proof}
 
-
-\begin{lemma}\label{lemma:canteen-propagate} 
-Let $s$ be a Pareto optimal strategy. For all arrival times $t < 8{:}50$, if $s(t)= c$ then $s(t+0{:}10) = c$.
-\end{lemma}
-\begin{proof}
-  We again prove the contrapositive. So suppose
-$s$ is a strategy with $s(t) = c$ and $s(t+0{:}10) = o$ for some $t < 8{:}50$. We need to show that $s$ is not Pareto optimal. We can assume $t$ to be odd, the other case being symmetric. Consider the strategy $s'$ that is like $s$ except $s(t+0{:}10) = c$. Note that $u_{\bf t}(s') = u_{\bf t}(s)$ when $\bf t$ doesn't contain $t+0{:}10$. To prove that $s'$ dominates $s$, we hence only need to prove that $u_{(t,t+0{:}10)}(s') + u_{(t+0{:}20,t+0{:}10)}(s') > u_{(t,t+0{:}10)}(s) + u_{(t+0{:}20,t+0{:}10)}(s)$.
-%Let $p = s(t+10)(o)$ and $q = s(t+20)(o)$. Note that since $s(t+10)(c) < 1$, we have $p > 0$. 
-%Consider first the case where $t + 20 < 9{:}00$. 
-We have $u_{(t,t+0{:}10)}(s) = u_m$ and $u_{(t,t+0{:}10)}(s') = u_c$, so we need to prove $u_c + u_{(t+0{:}20,t+0{:}10)}(s') > u_m + u_{(t+0{:}20,t+0{:}10)}(s)$. Since $s(t+0{:}10) = o$, we get $u_{(t+0{:}20,t+0{:}10)}(s) < u_c$ (the highest payoff of coordinating into the canteen cannot be reached). Since the lowest payoff is $u_m$, we now get $u_c + u_{(t+0{:}20,t+0{:}10)}(s') \geq u_c + u_m > u_{(t+0{:}20,t+0{:}10)}(s) + u_m$, as required.
-%If $s(t+20) = c$, we have  $u_{(t+20,t+10)}(s) = u_m$ and  $u_{(t+20,t+10)}(s') = u_c$ and hence the inequality becomes $2u_c > 2u_m$, which clearly holds. If $s(t+20) = o$, we instead have $u_{(t+20,t+10)}(s) = u_o$ and  $u_{(t+20,t+10)}(s') = u_m$ and hence the inequality instead becomes $u_c + u_m > u_m + u_o$, i.e., $u_c > u_o$, which also holds. 
-%Consider first the case where $t + 20 < 9{:}00$. Since $s'(t)(c) = 1$ and $s'(t+10)(c) = 1$ and $s(t+20)(c) = 1-q$, we get $u_{(t,t+10)}(s') = u_c$ and $u_{(t+20,t+10)}(s') = (1-q) u_c + q u_m$ and hence $u_{(t,t+10)}(s') + u_{(t+20,t+10)}(s') = (2-q)u_c + q u_m$. Similarly, we get $u_{(t,t+10)}(s) = (1-p)u_c + p u_m$ and $u_{(t+20,t+10)}(s) = (1-p)(1-q)u_c + (p(1-q)+ (1-p)q) u_m + pq u_o = (1-p-q+pq)u_c + (p+q-2pq) u_m + pq u_o$, and hence $u_{(t,t+10)}(s) + u_{(t+20,t+10)}(s) = (2-2p-q+pq)u_c + (2p+q-2pq) u_m + pq u_o$. Now we can compute the difference that we wanted to prove to be positive: $u_{(t,t+10)}(s') + u_{(t+20,t+10)}(s') - u_{(t,t+10)}(s) - u_{(t+20,t+10)}(s) = p(2-q) u_c - 2p(1-q) u_m - pq u_o$. Recall that we have $u_c > u_o > u_m$. Since also $p >0$, we get $p(2-q) u_c - 2p(1-q) u_m - pq u_o  > p(2-q) u_c - 2p(1-q) u_c - pq u_c = 0$, as required.  
-%
-%Assume instead $t + 20 \geq 9{:}00$. Since $t < 8{:}50$, we must have $t + 20 = 9{:}00$. By Lemma~\ref{lemma:no-canteen-at-nine} we have $s(t+20) = o$.As before we have $u_{(t,t+10)}(s) = u_m$ and $u_{(t,t+10)}(s') = u_c$, so we still need to prove the inequality $u_c + u_{(t+20,t+10)}(s') > u_m + u_{(t+20,t+10)}(s)$. However, now we have $u_{(t+20,t+10)}(s') = u_m$. But then the inequality becomes $u_c + u_m > u_m + u_{(t+20,t+10)}(s)$, i.e., $u_c >  u_{(t+20,t+10)}(s)$, which necessarily holds, as it's not possible to coordinate into the canteen at $t+20 = 9{:}00$.
+\begin{proof}[Proof of Lemma~\ref{lemma:canteen-propagate}]
+  It suffices to prove that if $\sigma$ is a strategy profile with $\sigma(n) = r$ and $\sigma(n + 1) = s$ for some $n < \ncut - 1$, then $\sigma$ is not optimal. We can assume $n$ to be odd, the other case being symmetric. Consider the strategy profile $\sigma'$ that is like $\sigma$ except $\sigma(n + 1) = r$. Note that $u_{\bf n}(\sigma') = u_{\bf n}(\sigma)$ when $\bf n$ doesn't contain $n + 1$. To prove that $\sigma'$ strictly dominates $\sigma$, we hence only need to prove that $u_{(n,n + 1)}(\sigma') + u_{(n + 2,n + 1)}(\sigma') > u_{(n,n + 1)}(\sigma) + u_{(n + 2,n + 1)}(\sigma)$.
+We have $u_{(n,n + 1)}(\sigma) = \umin$ and $u_{(n,n + 1)}(\sigma') = \umax$, so we need to prove $\umax + u_{(n + 2,n + 1)}(\sigma') > \umin + u_{(n + 2,n + 1)}(\sigma)$. Since $\sigma(n + 1) = s$, we get $u_{(n + 2,n + 1)}(\sigma) < \umax$. Since the lowest payoff is $\umin$, we now get $\umax + u_{(n + 2,n + 1)}(\sigma') \geq \umax + \umin > u_{(n + 2,n + 1)}(\sigma) + \umin$, as required.
 \end{proof}
-
-\begin{definition}
-A \emph{cut-off strategy with cut-off $t'$} is a strategy $s$ with $s(t) = c$ for all $t < t'$ and $s(t) = o$ for all $t \geq t'$. %A \emph{cut-off strategy profile with cut-off $t'$} is a pair $(s_1,s_2)$ where both $s_1$ and $s_2$ are cut-off strategies with cut-off $t'$. 
-The cut-off strategy with cut-off $t_{min}$ is also called the \emph{all-office strategy}.
-\end{definition}
-Note that the strategy we in the informal discussions above referred to as the ``canteen-before-9'' strategy is the cut-off strategy with cut-off $9{:}00$. We now get the result on optimal strategies claimed in the informal discussion.
-\begin{theorem}\label{theorem:all-office-or-cut-off}
-Any Pareto optimal strategy is either the all-office strategy or the cut-off strategy with cut-off $9{:}00$.
-\end{theorem}
-\begin{proof}
-Let $s$ be a Pareto optimal strategy. Then by Lemma~\ref{lemma:no-canteen-at-nine}, $s(t_{max}) = o$. Let $t_{cut}$ denote the earliest time with $s(t_{cut}) = o$. Then $s(t) =c$ for all $t_{min} \leq t < t_{cut}$. Suppose first that $t_{cut} > t_{min}$. Then $s(t_{min}) = c$. By Lemma~\ref{lemma:canteen-propagate}, we then get that $s(t) = c$ for all $t \leq 8{:}50$. By Lemma~\ref{lemma:no-canteen-at-nine}, we furthermore have that $s(t) = o$ for all $t \geq 9{:}00$. In other words, $s$ is the cut-off strategy with cut-off $9{:}00$.  Suppose alternatively that $t_{cut} = t_{min}$. Then $s(t_{min})=o$, and by  Lemma~\ref{lemma:no-c-after-o}, we then get $s(t) = o$ for all $t \geq t_{min}$. This is the all-office strategy. 
-%Suppose $t_{cut}$ is even, the other case being symmetric. Then $s(t)(c) = 1$ for all $t_{min} \leq t < t_{cut}$. By Lemma~\ref{lemma:no-c-after-o}, we then get $s(t)(o) > \frac{1}{2}$ for all $t > t_{cut}$. We want to show that either $t_{cut} = t_{min}$ or $t_{cut} = 9{:}00$. Suppose to achieve a contradiction that $t_{min} < t_{cut} < 9{:}00$. Then $s(t_{cut}-10)(c) =1$ and $s(t_{cut}+10)(o) > \frac12$. Consider a strategy $s'$ that is exactly like $s$ except $s(t_{cut})(c) = 1$. Note that $u_{\bf t}(s') = u_{\bf t}(s)$ when $\bf t$ doesn't contain $t_{cut}$. 
-%Let $p = s(t_{cut})(o)$ and $q = s(t_{cut}+10)(o)$. When moving from $s$ to $s'$, we replace the probability $p$ of choosing $o$ at $t_{cut}$ by the same probability of choosing $c$. As in the proof of Lemma~\ref{lemma:no-c-after-o}, we can use this information to compute the relative utility between $s$ and $s'$. Let ${\bf t} = (t_{cut}-10,t_{cut})$. First we then get $u_{\bf t}(s') - u_{\bf t}(s) = (u_{\bf t}(c,c) - u_{\bf t}(c,o))p$. Letting ${\bf t'} = (t_{cut}+10,t_{cut})$, we furthermore get $u_{\bf t'}(s') - u_{\bf t'}(s) = (u_{\bf t'}(o,c) - u_{\bf t'}(o,o))pq + (u_{\bf t'}(c,c) - u_{\bf t'}(c,o))p(1-q)$. Computing further, we get $(u_{\bf t}(s') + u_{\bf t'}(s')) - (u_{\bf t}(s) + u_{\bf t}(s)) = (u_{\bf t'}(c,c) - u_{\bf t'}(c,o)) p (2-q) - (u_{\bf t'}(o,o) - u_{\bf t'}(o,c))pq$. Now note that $p(2-q) \geq pq$ and  $u_{\bf t'}(c,c) - u_{\bf t'}(c,o) > u_{\bf t'}(o,o) - u_{\bf t'}(o,c)$, hence the computed expression is positive. This shows that $EU(s') > EU(s)$, and hence that $s$ is not Pareto optimal, which is a contradiction. 
-%We now know that $t_{cut} = t_{min}$ or $t_{cut} = 9{:}00$. In the latter case, we necessarily have $s(t)(o) = 1$ for all $t \geq t_{cut}$ by Lemma~\ref{lemma:no-canteen-at-nine}, and since we already concluded that $s(t)(c) = 1$ for all $t < t_{cut}$, we can then conclude that this is the cut-off strategy with cut-off $9{:}00$. Suppose instead that $t_{cut} = t_{min}$. Then $s(t)(o) > \frac12$ for all $t > t_{cut}$.  
-%Let $\sigma$ be the following string over the alphabet $\{o,c\}$, where we alternate between the strategy choices of player 1 and 2 from $\tmin$ to $\tmax$:
-%\[
-%s_1(\tmin) s_2(\tmin + 10) s_1(\tmin + 20) s_2(\tmin + 30)  \cdots 
-%s_1(\tmax) \\
-%\]
-%Note that when $(t_1,t_2) \in T$, then $s_1(t_1)$ and $s_2(t_2)$ both occur in the string $\sigma$. From Lemma~\ref{lemma:no-c-after-o} it follows that $\sigma$ cannot contain the substring $oc$. Suppose the first letter of $\sigma$ is $o$. Then since $\sigma$ does not contain the substring $oc$, we have $\sigma = o^{|\sigma|}$ (a string of only $o$s). Hence $s_1(\mathbf{t}) = s_2(\mathbf{t}) = o$ for all $\mathbf{t} \in T$. This means that $\mathbf{s}$ is the all-office strategy profile. Suppose alternatively that the first letter of $\sigma$ is $c$. The last letter of $\sigma$ is necessarily $o$ since $\tmax \geq 9{:}00$ and $\bf s$ is Pareto optimal, cf.\ Lemma~\ref{lemma:no-canteen-at-nine}. Since $\sigma$ is then a string that starts with $c$ and ends with $o$, but doesn't contain $oc$, it must have the form $c^n o^m$ for some $n, m \geq 1$ with $m+n=|\sigma|$. Hence there exists a $t'$ such that $s_i(t) = c$ for all $t < t'$ and $s_i(t) = o$ for all $t > t'$ (and all $i \in \{1,2\}$).
-%In other words, $\mathbf{s}$ is a cut-off strategy profile with cut-off $t'$. What is left to prove is then only that $\mathbf{s}$ has cut-off $8{:}55$. First note that we must necessarily have $t' < 9{:}00$, since otherwise $\mathbf{s}$ would not be Pareto optimal according to Lemma~\ref{lemma:no-canteen-at-nine}. From this it follows that we for all arrival pairs $(t_1,t_2) \in T$ must have
-%\begin{enumerate}
-%  \item If $t_1,t_2 < t'$, the two players coordinate into the canteen, receiving the highest possible payoff.
-%  \item If $t_1 < t' < t_2$ or $t_2 < t' < t_1$, the two players are miscoordinated (one chooses canteen, the other office), receiving the lowest possible payoff.
-%  \item If $t_1,t_2 > t'$, the two players coordinate into their offices, receiving a payoff strictly between the lowest and highest.
-%\end{enumerate}
-%Note that there will always be exactly one arrival pair in $T$ of type 2, independent of $t'$. Since arrival pairs of type 1 have a higher payoff than arrival pairs of type 3, and $\mathbf{s}$ is Pareto optimal, $\mathbf{s}$ must have the maximal number of arrival pairs of type 1, that is, it is the cut-off strategy with the latest possible cut-off. That is exactly the cut-off $8{:}55$ (or, more precisely, any cut-off strictly between $8{:}50$ and $9{:}00$).
-\end{proof}
-The theorem proves what was argued in the main text: There are only two candidates for an optimal strategy, the all-office strategy or the canteen-before-9 strategy. This does not in any way imply that we should expect human players to adopt any of these two strategies, but if two perfectly rational players were to play the game, and if they knew they could expect the other player to play perfectly rational as well, and expect the other player to expect the same, and so on (i.e., we have common knowledge of perfect rationality~\cite{aumann1995backward}),
-of course the optimal strategy would be played. And, as earlier mentioned, in our particular version of the game, the optimal strategy is the all-office strategy.
-
-
-%\subsection{Conflict of Interest}
-%The authors declare no conflict of interest.
-
-
-
-%\subsection{Author contributions} % \small 
-
-%\subsection{Open Research badges}
-%\tobo{Fix this. Probably a footnote somewhere.}
-%This article has earned Open Data badge. Data is available at www.github.com/gavstrik/cd.

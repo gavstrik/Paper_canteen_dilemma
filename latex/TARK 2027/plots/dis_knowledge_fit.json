@@ -1,0 +1,57 @@
+{
+  "source": "Data/DIS.xlsx",
+  "excluded_table": 7,
+  "choices": 180,
+  "participants": 12,
+  "card_range": [
+    2,
+    10
+  ],
+  "white_choice_code": 1,
+  "model": "logit P(white) = intercept + slope * card",
+  "intercept": 18.587009124014262,
+  "slope": -2.47775147027235,
+  "half_probability_card": 7.501563149903493,
+  "bootstrap_unit": "individual choice",
+  "bootstrap_seed": 1,
+  "bootstrap_resamples": 10000,
+  "converged_bootstrap_fits": 9937,
+  "counts_by_card": {
+    "2": {
+      "total": 10,
+      "white": 10
+    },
+    "3": {
+      "total": 22,
+      "white": 22
+    },
+    "4": {
+      "total": 29,
+      "white": 29
+    },
+    "5": {
+      "total": 27,
+      "white": 27
+    },
+    "6": {
+      "total": 21,
+      "white": 21
+    },
+    "7": {
+      "total": 24,
+      "white": 18
+    },
+    "8": {
+      "total": 20,
+      "white": 4
+    },
+    "9": {
+      "total": 17,
+      "white": 1
+    },
+    "10": {
+      "total": 10,
+      "white": 0
+    }
+  }
+}
