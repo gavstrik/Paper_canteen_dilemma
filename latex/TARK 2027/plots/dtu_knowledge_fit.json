@@ -119,5 +119,60 @@
       "total": 129,
       "canteen": 0
     }
+  },
+  "dis_points": {
+    "source": "Data/DIS.xlsx",
+    "excluded_table": 7,
+    "choices": 180,
+    "students": 12,
+    "tables": 6,
+    "not_drawn": "card 2 (no corresponding arrival time)",
+    "by_card": {
+      "2": {
+        "drawn_at": null,
+        "total": 10,
+        "white": 10
+      },
+      "3": {
+        "drawn_at": "8:00",
+        "total": 22,
+        "white": 22
+      },
+      "4": {
+        "drawn_at": "8:10",
+        "total": 29,
+        "white": 29
+      },
+      "5": {
+        "drawn_at": "8:20",
+        "total": 27,
+        "white": 27
+      },
+      "6": {
+        "drawn_at": "8:30",
+        "total": 21,
+        "white": 21
+      },
+      "7": {
+        "drawn_at": "8:40",
+        "total": 24,
+        "white": 18
+      },
+      "8": {
+        "drawn_at": "8:50",
+        "total": 20,
+        "white": 4
+      },
+      "9": {
+        "drawn_at": "9:00",
+        "total": 17,
+        "white": 1
+      },
+      "10": {
+        "drawn_at": "9:10",
+        "total": 10,
+        "white": 0
+      }
+    }
   }
 }
