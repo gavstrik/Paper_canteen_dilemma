@@ -11,6 +11,14 @@ RE, 10 Dec 2026: the DIS results (Consecutive Number Game) are added to the same
 drawing as black points, one per card number (see the second marked block in main()).
 The DTU curve and its band are not touched by this; the DIS data are not used in the fit.
 Needs openpyxl in addition, to read Data/DIS.xlsx.
+
+RE, 11 Dec 2026, on where the analysis comes from: the "original figure notebooks" above are
+RE's hand-written software/python/fig1_logit.ipynb (first committed 24 Nov 2020) and
+python/fig1.ipynb (revised 29 Nov 2024): a logistic regression of the choice on the arrival time
+with a 95 % band from 10,000 bootstrap resamples (seaborn lmplot, logistic=True, n_boot=10000),
+for Mechanical Turk, DTU1 and DTU2. This script is the version for the TARK 2027 paper (DTU1 and
+DTU2 pooled, drawn as a TikZ curve); it was first committed by Thomas Bolander on 2 Dec 2026 and
+changed by RE on 7 and 10 Dec 2026 with the AI assistant Claude (Anthropic), as marked in main().
 """
 
 from pathlib import Path

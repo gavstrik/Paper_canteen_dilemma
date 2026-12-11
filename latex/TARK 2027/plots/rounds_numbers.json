@@ -1,0 +1,75 @@
+{
+ "source": "Data/DTU1_anonymous.csv and Data/DTU2_anonymous.csv",
+ "pairs": 61,
+ "pairs that played all 30 rounds": 36,
+ "pairs still playing in round": {
+  "1": 61,
+  "10": 61,
+  "20": 49,
+  "30": 36
+ },
+ "unit": "slopes are in percentage points of canteen choices per 10 rounds",
+ "intervals": "95 % percentile intervals, 2000 resamples of the pairs, seed 20261119",
+ "arrival times": {
+  "8:40": {
+   "choices": 515,
+   "share of canteen choices, all rounds": 0.893,
+   "slope, weights sqrt(n) as in the original (= regression on single choices)": -0.4,
+   "  95 % interval": [
+    -4.5,
+    4.0
+   ],
+   "slope, no weights (every round counts the same)": 0.4,
+   "slope, numpy weights n (squared residuals weighted by n squared)": -1.1,
+   "slope, only pairs that played all 30 rounds": -1.8,
+   "  95 % interval (those pairs resampled)": [
+    -5.5,
+    1.8
+   ],
+   "choices per round, first and last": [
+    15,
+    10
+   ]
+  },
+  "8:50": {
+   "choices": 543,
+   "share of canteen choices, all rounds": 0.497,
+   "slope, weights sqrt(n) as in the original (= regression on single choices)": 0.8,
+   "  95 % interval": [
+    -6.1,
+    7.1
+   ],
+   "slope, no weights (every round counts the same)": 1.1,
+   "slope, numpy weights n (squared residuals weighted by n squared)": 0.5,
+   "slope, only pairs that played all 30 rounds": 2.9,
+   "  95 % interval (those pairs resampled)": [
+    -4.0,
+    9.5
+   ],
+   "choices per round, first and last": [
+    16,
+    10
+   ]
+  },
+  "9:00": {
+   "choices": 402,
+   "share of canteen choices, all rounds": 0.057,
+   "slope, weights sqrt(n) as in the original (= regression on single choices)": -1.9,
+   "  95 % interval": [
+    -5.3,
+    1.0
+   ],
+   "slope, no weights (every round counts the same)": -2.2,
+   "slope, numpy weights n (squared residuals weighted by n squared)": -1.9,
+   "slope, only pairs that played all 30 rounds": 0.8,
+   "  95 % interval (those pairs resampled)": [
+    0.1,
+    1.8
+   ],
+   "choices per round, first and last": [
+    19,
+    8
+   ]
+  }
+ }
+}

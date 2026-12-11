@@ -1,0 +1,303 @@
+{
+ "source": "Data/DTU1_anonymous.csv and Data/DTU2_anonymous.csv; intervals from 2000 resamples of the 61 pairs, seed 20261119",
+ "table 1": {
+  "DTU1": {
+   "students": 80,
+   "pairs": 40,
+   "choices": 2160,
+   "rounds per pair (mean)": 27.0,
+   "pairs that stopped before round 30": 14,
+   "final balance (mean over students)": 8.10775,
+   "share of the endowment retained": 0.2702583333333333,
+   "students who lost the whole endowment": 14,
+   "share of students who lost the whole endowment": 0.175,
+   "mean penalty per choice": 0.8251203703703703
+  },
+  "DTU2": {
+   "students": 42,
+   "pairs": 21,
+   "choices": 1012,
+   "rounds per pair (mean)": 24.095238095238095,
+   "pairs that stopped before round 30": 11,
+   "final balance (mean over students)": 7.232142857142853,
+   "share of the endowment retained": 0.24107142857142844,
+   "students who lost the whole endowment": 13,
+   "share of students who lost the whole endowment": 0.30952380952380953,
+   "mean penalty per choice": 0.9773418972332016
+  }
+ },
+ "table 2, all eight arrival times": [
+  {
+   "arrival": "8:00",
+   "level": "knows E^4p",
+   "choices": 133,
+   "canteen": 0.9924812030075187,
+   "canteen_ci": [
+    0.9754098360655737,
+    1.0
+   ],
+   "certainty": 0.9764285714285711,
+   "coordinated": 0.9774436090225563,
+   "difference": -0.0010150375939852463,
+   "difference_ci": [
+    -0.022677042124032334,
+    0.02358724730458127
+   ]
+  },
+  {
+   "arrival": "8:10",
+   "level": "knows E^3p",
+   "choices": 384,
+   "canteen": 0.9947916666666666,
+   "canteen_ci": [
+    0.986449864498645,
+    1.0
+   ],
+   "certainty": 0.9805729166666667,
+   "coordinated": 0.9869791666666666,
+   "difference": -0.006406249999999947,
+   "difference_ci": [
+    -0.016491765568515202,
+    0.005694463012477935
+   ]
+  },
+  {
+   "arrival": "8:20",
+   "level": "knows E^2p",
+   "choices": 536,
+   "canteen": 0.9944029850746269,
+   "canteen_ci": [
+    0.9867424242424242,
+    1.0
+   ],
+   "certainty": 0.9765111940298509,
+   "coordinated": 0.9906716417910447,
+   "difference": -0.01416044776119385,
+   "difference_ci": [
+    -0.0235276135815053,
+    -0.004088403931963429
+   ]
+  },
+  {
+   "arrival": "8:30",
+   "level": "knows Ep",
+   "choices": 530,
+   "canteen": 0.9905660377358491,
+   "canteen_ci": [
+    0.9812079947590878,
+    0.9980769230769231
+   ],
+   "certainty": 0.9501509433962265,
+   "coordinated": 0.9566037735849057,
+   "difference": -0.006452830188679148,
+   "difference_ci": [
+    -0.024202043913356144,
+    0.011738527226269332
+   ]
+  },
+  {
+   "arrival": "8:40",
+   "level": "knows p",
+   "choices": 515,
+   "canteen": 0.8932038834951457,
+   "canteen_ci": [
+    0.8273583678296865,
+    0.9446662153604263
+   ],
+   "certainty": 0.8763398058252428,
+   "coordinated": 0.7456310679611651,
+   "difference": 0.13070873786407777,
+   "difference_ci": [
+    0.09084297127315996,
+    0.17186918220780703
+   ]
+  },
+  {
+   "arrival": "8:50",
+   "level": "does not know p",
+   "choices": 543,
+   "canteen": 0.4972375690607735,
+   "canteen_ci": [
+    0.40665019895302734,
+    0.5847843325309663
+   ],
+   "certainty": 0.7494383057090244,
+   "coordinated": 0.565377532228361,
+   "difference": 0.1840607734806634,
+   "difference_ci": [
+    0.14330862309928472,
+    0.228276564941631
+   ]
+  },
+  {
+   "arrival": "9:00",
+   "level": "knows that p is false",
+   "choices": 402,
+   "canteen": 0.05721393034825871,
+   "canteen_ci": [
+    0.027846343178621658,
+    0.091589839815247
+   ],
+   "certainty": 0.8245895522388063,
+   "coordinated": 0.6716417910447762,
+   "difference": 0.15294776119403009,
+   "difference_ci": [
+    0.09675511363636384,
+    0.20982123115577914
+   ]
+  },
+  {
+   "arrival": "9:10",
+   "level": "knows that p is false",
+   "choices": 129,
+   "canteen": 0.0,
+   "canteen_ci": [
+    0.0,
+    0.0
+   ],
+   "certainty": 0.9452713178294571,
+   "coordinated": 0.9457364341085271,
+   "difference": -0.000465116279070088,
+   "difference_ci": [
+    -0.045050847457627226,
+    0.05224868430410301
+   ]
+  }
+ ],
+ "steps in the canteen share": {
+  "from 8:50 (does not know p) to 8:40 (knows p)": {
+   "points": 0.3959663144343722,
+   "ci": [
+    0.3202029871639697,
+    0.4758329709176678
+   ]
+  },
+  "from 8:40 (knows p) to 8:30 (knows Ep)": {
+   "points": 0.09736215424070338,
+   "ci": [
+    0.04905092221834855,
+    0.15867093556544942
+   ]
+  },
+  "from 8:30 (knows Ep) to 8:20 (knows E^2p)": {
+   "points": 0.0038369473387778186,
+   "ci": [
+    -0.004927528876139347,
+    0.013026808613775257
+   ]
+  }
+ },
+ "text": {
+  "students": 122,
+  "students who never chose the office while knowing p": 93,
+  "canteen share by third of the game": {
+   "8:40": {
+    "rounds 1-10": {
+     "choices": 187,
+     "canteen": 0.898
+    },
+    "rounds 11-20": {
+     "choices": 180,
+     "canteen": 0.878
+    },
+    "rounds 21-30": {
+     "choices": 148,
+     "canteen": 0.905
+    }
+   },
+   "8:50": {
+    "rounds 1-10": {
+     "choices": 212,
+     "canteen": 0.5
+    },
+    "rounds 11-20": {
+     "choices": 175,
+     "canteen": 0.451
+    },
+    "rounds 21-30": {
+     "choices": 156,
+     "canteen": 0.545
+    }
+   }
+  },
+  "outcome by arrival combination": {
+   "8:00/8:10": {
+    "rounds": 133,
+    "both canteen": 0.977,
+    "both office": 0.0,
+    "miscoordination": 0.023
+   },
+   "8:10/8:20": {
+    "rounds": 251,
+    "both canteen": 0.992,
+    "both office": 0.0,
+    "miscoordination": 0.008
+   },
+   "8:20/8:30": {
+    "rounds": 285,
+    "both canteen": 0.989,
+    "both office": 0.0,
+    "miscoordination": 0.011
+   },
+   "8:30/8:40": {
+    "rounds": 245,
+    "both canteen": 0.91,
+    "both office": 0.008,
+    "miscoordination": 0.082
+   },
+   "8:40/8:50": {
+    "rounds": 270,
+    "both canteen": 0.493,
+    "both office": 0.096,
+    "miscoordination": 0.411
+   },
+   "8:50/9:00": {
+    "rounds": 273,
+    "both canteen": 0.037,
+    "both office": 0.505,
+    "miscoordination": 0.458
+   },
+   "9:00/9:10": {
+    "rounds": 129,
+    "both canteen": 0.0,
+    "both office": 0.946,
+    "miscoordination": 0.054
+   }
+  },
+  "both arrive before 8:50": {
+   "rounds": 914,
+   "both canteen": 0.967
+  },
+  "miscoordinations": {
+   "all": 271,
+   "at 8:40/8:50 and 8:50/9:00": 236,
+   "share": 0.871
+  },
+  "question: safe time": {
+   "answers": 119,
+   "counts": {
+    "I don't know": 2,
+    "There is no such time": 13,
+    "8:00": 3,
+    "8:10": 0,
+    "8:20": 9,
+    "8:30": 18,
+    "8:40": 48,
+    "8:50": 21,
+    "9:00": 4,
+    "9:10": 1
+   },
+   "8:30 to 8:50": 87,
+   "8:30 to 8:50, share": 0.731,
+   "There is no such time, share": 0.109
+  },
+  "question: common knowledge at 8:10": {
+   "answers": 117,
+   "Yes": 103,
+   "No": 6,
+   "Don't know": 8,
+   "Yes, share": 0.88,
+   "what a player at 8:10 knows, from the model": "E^3 p"
+  }
+ }
+}

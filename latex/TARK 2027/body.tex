@@ -70,7 +70,7 @@ miscoordination with \robin{a} high penalty\robin{, costing players on average a
 \robin{Players are confident that they will coordinate, and those who know that the other knows the fact too are right: they coordinate in 96--99\% of their choices. Only players without that knowledge are overconfident (question B). In post-game questions, 88\% of the players in our main experiments call a situation of third-order shared knowledge common knowledge, and only 11\% recognise that no arrival time is safe, even if agreed on beforehand (question C). The game thus shows that the difference between private, shared and common knowledge has actual strategic implications: acting on private knowledge is costly, and human intuitions about common knowledge can be misleading.}
 
 
-\section{The Canteen Dilemma}
+\section{The Canteen Dilemma and a Variant}
 \robinnote{Note: Jeg har flyttet kortspillet (DIS) om bagi. TOBO, du skrev at DIS-resultaterne skal fylde så lidt som muligt, og at der ellers ikke skal snakkes om det. Jeg har taget konsekvensen også for beskrivelsen af spillet: sektionen præsenterer nu Canteen Dilemma som spillet, kortspillet får to sætninger til sidst, og det lange citat med reglerne er kommenteret ud her (intet er slettet); de fulde regler står allerede i Appendix~\ref{app:dis-rules-full}. Jeg har også fjernet ``structurally equivalent, except for their payoff structures'', fordi der er flere forskelle end payoffs: kortspillet har ingen certainty estimates, det har syv tal under 9 mod seks tidspunkter før 9:00, og man mister alt optjent ved fejlkoordinering. Sig til, hvis I er uenige.}
 
 %We develop two versions of the game: a purely abstract version involving playing cards, called the \emph{Consecutive Number Game}, and a contextualised version based on an everyday scenario of meeting for coffee in a workplace canteen, called the \emph{Canteen Dilemma}. The two versions are structurally equivalent, except for their payoff structures. They both reward successful coordination on the preferred option more highly than coordination on the alternative, which again is rewarded significantly higher than miscoordination; but their specific payoffs differ. Both games are 
@@ -157,9 +157,6 @@ What are the relevant strategies in this game? A player should never choose cant
 
 \paragraph{The Consecutive Number Game.}
 \robin{To check that the behaviour does not depend on the love of coffee, we also ran an abstract version of the game with playing cards, which we call the \emph{Consecutive Number Game}: each player is dealt a number from 2 to 10, the two numbers always being exactly one apart, and both choose between a white stone, which pays \$2 but only if both choose it and both numbers are below 9, and a black stone, which pays \$1 if both choose it. Its payoff rules differ from those of the Canteen Dilemma (a miscoordination costs everything earned so far) and players give no certainty estimates; the full rules are in Appendix~\ref{app:dis-rules-full}.}
-
-
-
 %Below, we first perform a formal analysis of the %games and their \robin{game and its} optimal strategies, and afterwards we analyze the strategies that the participants actually play (spoiler alert: they adopt strategies that are very far from being optimal).  
 
 \section{Formal Analysis} \label{sec:formal-analysis}
@@ -172,7 +169,10 @@ What are the relevant strategies in this game? A player should never choose cant
 
 We analyse the Canteen Dilemma and the Consecutive Number Game %under one
 \robin{together}, slightly generalising both. % As it is a common-payoff coordination game, 
-First fix natural numbers $\nmin$ and $\nmax$ with $\nmin < \nmax$ (for simplicity of the formal analysis, we will assume that both are odd). The game has two strategic players, \emph{player 1} and \emph{player 2}, and a non-strategic player, \emph{Nature}. Initially, Nature chooses a pair ${\bf n} = (n_1,n_2)$ of natural numbers with $n_1,n_2 \in [\nmin,\nmax]$ and $|n_1-n_2| =1$. Player 1 is then presented with the number $n_1$ and player 2 with the number $n_2$. The assumption that $|n_1-n_2| =1$ can be made without loss of generality, since arrival times on a 10-minute grid can be equivalently represented by consecutive natural numbers. For $i = 1,2$, player $i$ now chooses an action $c_i \in \{r,s\}$ ($r$ for risky and $s$ for safe). Supposing fixed utility values $\umax > \umid > \umin$ (high coordination utility $>$ low coordination utility $>$ miscoordination utility), and supposing a fixed cutoff value $\ncut \in \mathbb{N}$ such that for $n_i \geq \ncut$, $\umax$ can't be acheived, 
+First fix natural numbers $\nmin$ and $\nmax$ with $\nmin < \nmax$,%(for simplicity of the formal analysis, we will assume that both are odd). 
+\robin{ the smallest and the largest number a player can receive.} \robinnote{(de behøver ikke at være ulige for at analysen virker, i CD er der altid en lige og en ulige, og i CNG er begge lige)} The game has two strategic players, \emph{player 1} and \emph{player 2}, and a non-strategic player, \emph{Nature}. Initially, Nature chooses a pair ${\bf n} = (n_1,n_2)$ of natural numbers with $n_1,n_2 \in [\nmin,\nmax]$ and $|n_1-n_2| =1$. Player 1 is then presented with the number $n_1$ and player 2 with the number $n_2$. The assumption that $|n_1-n_2| =1$ can be made without loss of generality, since arrival times on a 10-minute grid can be equivalently represented by consecutive natural numbers. 
+
+For $i = 1,2$, player $i$ now chooses an action $c_i \in \{r,s\}$ ($r$ for risky and $s$ for safe). Supposing fixed utility values $\umax > \umid > \umin$ (high coordination utility $>$ low coordination utility $>$ miscoordination utility), and supposing a fixed cutoff value $\ncut \in \mathbb{N}$ such that for $n_i \geq \ncut$, $\umax$ can't be acheived, 
 %for when coordination for the high utility is no longer possible, 
 the common utility received by players 1 and 2 %, $u_{\bf n}(c_1,c_2)$,
 is given by:
@@ -189,14 +189,25 @@ is given by:
  %   u_{\bf n}(s,s) = & u_l \\
 %  \end{array}
 \]
-In the DIS experiments, we have $\ncut = 9$. Using $\sim_i$ for the indistinguishability relation of player $i$, for all $n_1,n_2,m_1,m_2 \in [\nmin,\nmax]$, we have $(n_1,n_2) \sim_i (m_1,m_2)$ iff $n_i=m_i$ and $n_{3-i}, m_{3-i} \in \{ n_i-1, n_i+1 \}$~\cite{van1980conway,ditmarsch2008dynamic}: If player 1 receives $n$, she knows that player 2 has received $n-1$ or $n+1$, but doesn't know which; and symmetrically for player 2. Letting $\sim_C\ = (\cup_{i=1,2} \sim_i)^*$ denote the common knowledge relation, we get that $(n_1,n_2) \sim_C (m_1,m_2)$ implies $n_1 \equiv m_1 \pmod 2$ and $n_2 \equiv m_2 \pmod 2$. Thus it is common knowledge among players 1 and 2 who received an even number and who received an odd number. We can therefore decompose the game into two independent component games~\cite{aumann1976agreeing,lehrer2006restrictions}: in one of these, player 1 always receives an odd number, and player 2 an even number; in the other, the parities are reversed. Due to the independence, and completely symmetry, of the two component games, we can restrict attention to one of them, the one where player 1 always receives an odd number. 
+\robinnote{Linje 2 og 3 overlapper. Eksempel: Agnes ankommer kl.\ 9:00, Bertram kl.\ 9:10. Anden linje siger, at hvis de begge vælger den sikre, $s$, er deres payoff $\umid$. Tredje linje siger, at hvis de vælger forskelligt ELLER $n_1 \geq \ncut$, får de begge $\umin$. Men beviset for Lemma 1 siger, at fra 9:00 er office optimalt, fordi payoff er $\umid$. Dvs.\ beviset bruger anden linje. Hvis tredje linje gjaldt, ville Lemma 1 være falsk. Fables forslag til tredje linje: enten ``$\umin$ otherwise'' eller, skrevet ud, ``$\umin$ if $c_1 \neq c_2$, or $c_1 = c_2 = r$ and ($n_1 \geq \ncut$ or $n_2 \geq \ncut$)''. Den første er kortere og kan ikke misforstås.}
 
-We first consider pure stage-game strategies. Each player's strategy is a mapping from the numbers that the player can receive to $\{r,s\}$. Since we have assumed that player 1 always receives an odd number, we can represent a \emph{strategy profile} by a single mapping $\sigma: [\nmin,\nmax] \to \{r, s\}$. For odd $n$, $\sigma(n)$ denotes the action chosen by player 1 upon receiving $n$, and for even $n$, it denotes the action chosen by player 2. The payoff of strategy profile $\sigma$ on the pair ${\bf n} = (n_1,n_2)$ is then defined as $u_{\bf n}(\sigma) = u_{(n_1,n_2)} (\sigma(n_1),\sigma(n_2))$. We use $N$ to denote the set of pairs that Nature can choose from, i.e., we let $N = \{ (n_1,n_2) \mid n_1,n_2 \in [\nmin,\nmax]; |n_1-n_2| = 1; \text{$n$ is odd} \}$. Nature chooses a pair ${\bf n}\in N$ uniformly at random.~\footnote{This was left implicit in the description of the game that the DTU participants received. A non-uniform probability distribution can under certain conditions affect which strategy profiles are optimal.} The \emph{expected utility} of $\sigma$ is then $U(\sigma) =  \frac{1}{|  {N} |} \sum_{{\bf n} \in N} u_\mathbf{n}(\sigma)$ (as it is a common-payoff game, there is only one utility value to be computed). An \emph{optimal strategy profile} is any strategy profile $\sigma^*\in\arg\max_\sigma U(\sigma)$. We will now through a sequence of easy lemmas show that there are only two candidates for being optimal strategy profiles. 
+In the DIS experiments, we have $\ncut = 9$. Using $\sim_i$ for the indistinguishability relation of player $i$, for all $n_1,n_2,m_1,m_2 \in [\nmin,\nmax]$, we have $(n_1,n_2) \sim_i (m_1,m_2)$ iff $n_i=m_i$ and $n_{3-i}, m_{3-i} \in \{ n_i-1, n_i+1 \}$~\cite{van1980conway,ditmarsch2008dynamic}: If player 1 receives $n$, she knows that player 2 has received $n-1$ or $n+1$, but doesn't know which \robin{(unless $n$ is $\nmin$ or $\nmax$, where only one of the two is possible)}; and symmetrically for player 2. Letting $\sim_C\ = (\cup_{i=1,2} \sim_i)^*$ denote the common knowledge relation, we get that $(n_1,n_2) \sim_C (m_1,m_2)$ implies $n_1 \equiv m_1 \pmod 2$ and $n_2 \equiv m_2 \pmod 2$. Thus it is common knowledge among players 1 and 2 who received an even number and who received an odd number. We can therefore decompose the game into two independent component games~\cite{aumann1976agreeing,lehrer2006restrictions}: in one of these, player 1 always receives an odd number, and player 2 an even number; in the other, the parities are reversed. Due to the independence, and completely symmetry, of the two component games, we can restrict attention to one of them, the one where player 1 always receives an odd number. 
 
-The proofs of the following lemmas are given in Appendix~\ref{app:lemma-proofs}. Lemma~\ref{lemma:no-canteen-at-nine} shows that it is always optimal to play safe ($s$) when the received number is larger than or equal to $\ncut$ (in Canteen Dilemma terms, it is always optimal to go the offices at $9{:}00$ or later). Lemma~\ref{lemma:no-c-after-o} shows that it is never optimal to play safe on $n$ but risky on $n+1$ (in Canteen Dilemma terms, one should never choose office at a later arrival time than one would choose canteen). Lemma~\ref{lemma:canteen-propagate} shows that if one plays risky on $n$, one should also play risky on $n+1$, except if $n+1 \geq \ncut$ (in Canteen Dilemma terms, if deciding to sometimes go to the canteen, one should choose to go canteen in all cases except at $9{:}00$ or later). These lemmas together allow us to identify the optimal strategies (Theorem~\ref{theorem:all-office-or-cut-off}). 
+\robinnote{Hele ovenstående afsnit kunne klare sig uden det formelle, f.eks.:} \robin{In the Canteen Dilemma the numbers stand for the arrival times and $\ncut$ for 9:00; in the Consecutive Number Game $\ncut = 9$. A player who receives $n$ knows that the other has received $n-1$ or $n+1$, but not which (unless $n$ is $\nmin$ or $\nmax$, where only one of the two is possible)~\cite{van1980conway,ditmarsch2008dynamic}. Since the two numbers differ by one, exactly one of them is odd, and each player can tell from her own number which of them holds it; it is therefore common knowledge who received the odd number. The game thus splits into two independent parts, one in which player 1 receives the odd number and one in which player 2 does. The two parts are mirror images of each other, so we consider only the first.}
+
+We first consider pure stage-game strategies. %Each player's strategy is a mapping from the numbers that the player can receive to $\{r,s\}$. Since we have assumed that player 1 always receives an odd number, we can represent a \emph{strategy profile} by a single mapping $\sigma: [\nmin,\nmax] \to \{r, s\}$. For odd $n$, $\sigma(n)$ denotes the action chosen by player 1 upon receiving $n$, and for even $n$, it denotes the action chosen by player 2. 
+\robin{Since player 1 always receives an odd number, a \emph{strategy profile} can be written as a single mapping $\sigma: [\nmin,\nmax] \to \{r, s\}$, where $\sigma(n)$ is the action of the player who receives $n$ (player 1 for odd $n$, player 2 for even $n$).}
+The payoff of strategy profile $\sigma$ on the pair ${\bf n} = (n_1,n_2)$ is then defined as $u_{\bf n}(\sigma) = u_{(n_1,n_2)} (\sigma(n_1),\sigma(n_2))$. We use $N$ to denote the set of pairs that Nature can choose from, i.e., we let $N = \{ (n_1,n_2) \mid n_1,n_2 \in [\nmin,\nmax]; |n_1-n_2| = 1; \text{$n_1$ is odd} \}$. Nature chooses a pair ${\bf n}\in N$ uniformly at random.~\footnote{ \robin{The participants were not told how the arrival times were drawn.} %This was left implicit in the description of the game that the DTU participants received. 
+A non-uniform probability distribution can under certain conditions affect which strategy profiles are optimal.} \robinnote{Med otte ankomsttider har $N$ syv par, så parret 8:50/9:00 har sandsynlighed $1/7$. I DTU ankom spiller 1 aldrig kl.\ 8:00 eller 9:10, så hver halvdel havde seks par, og sandsynligheden var $1/6$ (som i den gamle tekst: ``12 pairs of arrival times in total''). Teksten længere nede bruger $1/6$. Vi skal vælge én fremstilling og sige, hvilke par der blev trukket.} The \emph{expected utility} of $\sigma$ is then $U(\sigma) =  \frac{1}{|  {N} |} \sum_{{\bf n} \in N} u_\mathbf{n}(\sigma)$. %(as it is a common-payoff game, there is only one utility value to be computed).
+An \emph{optimal strategy profile} is any strategy profile $\sigma^*\in\arg\max_\sigma U(\sigma)$ \robin{(every optimal strategy profile is a Nash equilibrium of this common-payoff game, but not conversely)}. %We will now through a sequence of easy lemmas show that there are only two candidates for being optimal strategy profiles. 
+\robin{We now show, through three lemmas, that only two strategy profiles can be optimal.}
+
+%The proofs of the following lemmas are given in Appendix~\ref{app:lemma-proofs}. Lemma~\ref{lemma:no-canteen-at-nine} shows that it is always optimal to play safe ($s$) when the received number is larger than or equal to $\ncut$ (in Canteen Dilemma terms, it is always optimal to go the offices at $9{:}00$ or later). Lemma~\ref{lemma:no-c-after-o} shows that it is never optimal to play safe on $n$ but risky on $n+1$ (in Canteen Dilemma terms, one should never choose office at a later arrival time than one would choose canteen). Lemma~\ref{lemma:canteen-propagate} shows that if one plays risky on $n$, one should also play risky on $n+1$, except if $n+1 \geq \ncut$ (in Canteen Dilemma terms, if deciding to sometimes go to the canteen, one should choose to go canteen in all cases except at $9{:}00$ or later). These lemmas together allow us to identify the optimal strategies (Theorem~\ref{theorem:all-office-or-cut-off}). 
+\robin{Three lemmas, proved in Appendix~\ref{app:lemma-proofs}, lead to the result. In Canteen  Dilemma terms, an optimal strategy profile goes to the office at $9{:}00$ or later (Lemma~\ref{lemma:no-canteen-at-nine}); it never goes to the office at one arrival time and to the canteen at a later one (Lemma~\ref{lemma:no-c-after-o}); and if it goes to the canteen at some arrival time, it also goes to the canteen at the next one, as long as that is before $9{:}00$ (Lemma~\ref{lemma:canteen-propagate}).}
+
 \begin{lemma}\label{lemma:no-canteen-at-nine}
 If a strategy profile $\sigma$ is optimal then $\sigma(n) =s$ for all $n \geq \ncut$.
-\end{lemma}
+\end{lemma}\robinnote{Fable brokker sig her: Lemma 1 kræver, at $\ncut < \nmax$ (at der findes et tidspunkt efter 9:00). Eksempel: er 9:00 det sidste tidspunkt, ved spilleren kl.\ 9:00, at den anden kom 8:50. Går den anden i kantinen, får de den store straf, uanset hvad hun selv vælger. Så er ``kantine også kl.\ 9:00'' lige så god som ``kontor kl.\ 9:00'', og lemmaet holder ikke. Forslag: (1) tilføj ``with $\ncut < \nmax$'', hvor $\ncut$ indføres; (2) i beviset bruges parret $(n,n+1)$, som ikke findes, når $n = \nmax$; brug i stedet en nabo $m \geq \ncut$ ($n+1$, eller $n-1$ hvis $n = \nmax$) (indsat i beviset i Appendix C).}
 \begin{lemma}\label{lemma:no-c-after-o}
 If a strategy profile $\sigma$ with $\sigma(n)=s$ is optimal, then $\sigma(n+1) = s$.
 %Let $\sigma$ be an optimal strategy profile. For all numbers $n$, if $\sigma(n) = s$ then $\sigma(n + 1) = s$.
@@ -210,22 +221,112 @@ If a strategy profile $\sigma$ with $\sigma(n) = r$ for some $n < \ncut -1$ is o
 %The cut-off strategy profile with cut-off $\nmin$ is also called the \emph{all-office strategy profile}.
 %\end{definition}
 %The ``canteen-before-9'' strategy profile discussed above has cut-off $\ncut$. We now get the result on optimal strategy profiles claimed in the informal discussion.
+
 \begin{theorem}\label{theorem:all-office-or-cut-off}
-Let \emph{maxrisk} denote the strategy profile with $\sigma(n) = r$ for all $n < \ncut$ and $\sigma(n) = s$ for $n \geq \ncut$. Let \emph{maxsafe} be the strategy profile having $\sigma(n) = s$ for all $n$. Independent of the choices of $\nmin$, $\nmax$, $\umin$, $\umid$ and $\umax$, any optimal pure stage-game strategy profile is either maxrisk or maxsafe.
-%  Any optimal strategy profile is either the all-office strategy profile or the cut-off strategy profile with cut-off $\ncut$.
+Let \emph{maxrisk} denote the strategy profile with $\sigma(n) = r$ for all $n < \ncut$ and $\sigma(n) = s$ for $n \geq \ncut$. Let \emph{maxsafe} be the strategy profile having $\sigma(n) = s$ for all $n$.
+  %Independent of the choices of $\nmin$, $\nmax$, $\umin$, $\umid$ and $\umax$,
+\robin{For all values of $\nmin$, $\nmax$, $\umin$, $\umid$ and $\umax$ (with $\nmin < \ncut < \nmax$ and Nature drawing uniformly),} any optimal pure stage-game strategy profile is either maxrisk or maxsafe. \robin{Maxrisk is optimal if and only if $(\ncut - \nmin - 1)(\umax - \umid) \geq \umid - \umin$, and maxsafe if and only if the reverse inequality holds.} %  Any optimal strategy profile is either the all-office strategy profile or the cut-off strategy profile with cut-off $\ncut$.
 \end{theorem}
-\begin{proof}
-Let $\sigma$ be an optimal strategy profile. If $\sigma(\nmin) = s$, repeated application of Lemma~\ref{lemma:no-c-after-o} gives $\sigma(n) = s$ for every number in the domain, so $\sigma$ is maxsafe.
-If $\sigma(\nmin) = r$, repeated application of Lemma~\ref{lemma:canteen-propagate} gives $\sigma(n) = r$ for every $n < \ncut$ in the domain. Lemma~\ref{lemma:no-canteen-at-nine} gives the safe action for every $n \geq \ncut$ in the domain. Thus $\sigma$ is maxrisk.
+\begin{proof} Let $\sigma$ be an optimal strategy profile. If $\sigma(\nmin) = s$, repeated application of Lemma~\ref{lemma:no-c-after-o} gives $\sigma(n) = s$ for every number in the domain, so $\sigma$ is maxsafe. If $\sigma(\nmin) = r$, repeated application of Lemma~\ref{lemma:canteen-propagate} gives $\sigma(n) = r$ for every $n < \ncut$ in the domain. Lemma~\ref{lemma:no-canteen-at-nine} gives the safe action for every $n \geq \ncut$ in the domain. Thus $\sigma$ is maxrisk. \robin{The two profiles differ only on the $\ncut - \nmin - 1$ pairs with both numbers below $\ncut$, where maxrisk gains $\umax - \umid$, and on the one pair containing $\ncut - 1$ and $\ncut$, where it loses $\umid - \umin$.}
 \end{proof}
-In Canteen Dilemma terms, the maxrisk strategy profile specifies to go to the canteen at all time points before $9{:}00$, whereas the maxsafe strategy profile specifies to always go to the office. Since Nature's choices are independent and identically distributed across rounds, repeating an optimal stage-game strategy profile yields an optimal repeated-game strategy profile. In the (rare) cases where both maxrisk and maxsafe are optimal, any mixed strategy involving the two is obviously also optimal.
+
+In Canteen Dilemma terms, %the maxrisk strategy profile specifies to go 
+\robin{the theorem says that only two plans can be optimal: going} to the canteen at all time\robin{s} %points 
+before $9{:}00$ \robin{(maxrisk), and} %whereas the maxsafe strategy profile specifies to 
+always go\robin{ing} to the office \robin{(maxsafe). At the highest certainty estimate, going to the canteen gains about one cent at each of the five pairs of arrival times before $9{:}00$, and loses about \$9.19 at the one pair where one player arrives at $8{:}50$ and the other at $9{:}00$. Always going to the office is therefore optimal, by a wide margin}. %Since Nature's choices are independent and identically distributed across rounds, repeating an optimal stage-game strategy profile yields an optimal repeated-game strategy profile. 
+%In the (rare) cases where both maxrisk and maxsafe are optimal, any mixed strategy involving the two is obviously also optimal.
 %Furthermore, in the variants of the games we look at, only maxsafe is optimal, so it's not relevant to look at mixed optimal strategies. 
+%Whether maxrisk or maxsafe or both are optimal depends on the choice of the game parameters $\nmin$, $\nmax$, $\umin$, $\umid$ and $\umax$. 
+%In the Canteen Dilemma, maxsafe strongly dominates maxrisk. 
+%In the following, we assume that the players always declare the highest possible certainty in their decisions. 
+If both players follow maxsafe in all 30 rounds, they will finish with a final balance of \$29.40 (see Appendix B for details of the payoff structure)%. This is
+\robin{, which is} the highest final balance that can be guaranteed %regardless of arrival times, 
+and very close to their initial endowment of \$30. %If they both follow maxrisk, they can finish with a final balance of \$29.70 if they never encounter the arrival pairs $(8{:}50,9{:}00)$ or $(9{:}00,8{:}00)$. 
+%However, with the arrival pairs chosen uniformly at random, the expected final balance of playing maxrisk is \$0, as there's a $1/6$ probability of getting one of the problematic arrival pairs, and each time it happens, it gives a penalty of \$9.21 (with lower certainty estimates, the differences are smaller).
+ \robin{If they both follow maxrisk, they would lose their entire endowment in about three of four games and finish with \$1.75 on average.} \robinnote{Ikke \$0: saldoen kan ikke blive negativ, så man skal regne spil for spil. Ved $1/6$ (DTU) er gennemsnittet \$1.75 og ruin i 76 \% af spillene; ved $1/7$ er det \$3.01 og 64 \%.}
+The average final balances actually observed in our experiments were substantially lower than the one guaranteed by maxsafe: \$8.11 in DTU1 and \$7.23 in DTU2.
 
-Whether maxrisk or maxsafe or both are optimal depends on the choice of the game parameters $\nmin$, $\nmax$, $\umin$, $\umid$ and $\umax$. In the Canteen Dilemma, maxsafe strongly dominates maxrisk. In the following, we assume that the players always declare the highest possible certainty in their decisions. If both players follow maxsafe in all 30 rounds, they will finish with a final balance of \$29.40 (see Appendix B for details of the payoff structure). This is the highest final balance that can be guaranteed regardless of arrival times, and very close to their initial endowment of \$30. If they both follow maxrisk, they can finish with a final balance of \$29.70 if they never encounter the arrival pairs $(8{:}50,9{:}00)$ or $(9{:}00,8{:}00)$. However, with the arrival pairs chosen uniformly at random, the expected final balance of playing maxrisk is \$0, as there's a $1/6$ probability of getting one of the problematic arrival pairs, and each time it happens, it gives a penalty of \$9.21 (with lower certainty estimates, the differences are smaller). The average final balances actually observed in our experiments were substantially lower than the one guaranteed by maxsafe: \$8.11 in DTU1 and \$7.23 in DTU2.
+%\section{Experiments}
+%
+%\section{Results}
 
-\section{Experiments}
+% RE, 11 Dec 2026: draft of a combined section (written by Claude on request). Black text is copied from the old text
+% further down (old sections "Experimental Design", "Results" and "Discussion"), which is left untouched there;
+% \robin{} marks changed or new text. All numbers are DTU1 and DTU2, recomputed from Data/data.csv
+% The two tables and every number in the text are produced by scripts/make_tables.py (tables in plots/table_samples.tex
+% and plots/table_knowledge.tex, text numbers in plots/tables_numbers.json).
+\section{\texorpdfstring{\robin{Experiment and Results}}{Experiment and Results}}\label{sec:experiment-results}
+\robinnote{Udkast, 11.\ dec. Experiments og Results er slået sammen, fordi spillet allerede er forklaret ovenfor. Sort tekst er kopieret fra den gamle tekst længere nede, som står urørt; mørkerødt er ændret eller nyt. Alle tal er DTU1 og DTU2, regnet efter fra data. Mechanical Turk indgår ikke.}
 
-\section{Results}
+\paragraph{\robin{Participants and procedure.}}
+\robin{We conducted} three classroom experiments, with respectively 80 students (DTU1: $n=2160$ \robin{choices}) from the Technical University of Denmark (DTU) taking a course on Artificial Intelligence and Multi-Agent Systems, 42 students (DTU2: $n=1012$) taking an introductory course in Artificial Intelligence, and 12 students (DIS: $n=180$) taking a course on Artificial Intelligence at DIS -- Study Abroad in Scandinavia). \robin{Because the number of students present at DIS was odd, one further student played against one of the authors (RE). This pair (table 7 in the data file, 30 choices) is excluded from all analyses and figures.} \robin{The DTU students played the Canteen Dilemma as described above, in pairs that stayed together for all rounds, with} an initial endowment of \$30 \robin{and up to} 30 rounds. \robin{All} students were told that they would not receive any monetary rewards for playing the game, but they should still try to do their best. The students also had to answer a few post-game questions (see Appendix~\ref{app:dtu-experiments} for a full list of those questions). \robin{The DIS students played the Consecutive Number Game.} In the DIS classroom experiments, the rules were presented publicly by being shown on the classroom projector and read aloud. \robin{Table~\ref{table:samples} summarises the two DTU experiments, on which the results below are based.}
+\robinnote{Forslag til én sætning om MTurk, som I må afgøre: ``An online version with 680 paid participants showed the same step at the arrival time where the player comes to know $p$ [arXiv] and is not analysed here.'' Den ville svare på indvendingen, at DTU-studerende ikke spillede om rigtige penge.}
+
+\begin{table}
+\centering\small
+% RE, 11 Dec 2026: the table is now generated by scripts/make_tables.py and read from plots/table_samples.tex.
+% The hand-typed version of the same day:
+%\robin{\begin{tabular}{lrrrrr}
+%\hline
+% & Students & Pairs & Choices & Rounds per pair & Final balance \\
+%\hline
+%DTU1 & 80 & 40 & 2160 & 27.0 & \$8.11 \\
+%DTU2 & 42 & 21 & 1012 & 24.1 & \$7.23 \\
+%\hline
+%\end{tabular}}
+\robin{\input{plots/table_samples}}
+\caption{\robin{The two DTU experiments. Each pair played up to 30 rounds, starting from \$30; a game ended early when a player had lost the whole endowment (14 of 80 students in DTU1, 13 of 42 in DTU2). Final balance is the mean over students.}}
+\label{table:samples}
+\end{table}
+
+The maximal theoretical payoff described in the previous section was never observed in the experiments. \robin{In fact, students were} quite far from it\robin{: they retained on average} $27\%$ \robin{(DTU1) and $24\%$ (DTU2)} of the initial endowment\robin{, whereas always going to the office guarantees $98\%$}. \robin{Per round they lost \$0.83 (DTU1) and \$0.98 (DTU2) on average, where always going to the office costs \$0.02.} As soon as one of the players had no money left, the game would terminate\robin{;} $18\%$ and $31\%$ of the DTU participants, respectively, \robin{lost their whole endowment in this way.}
+
+\begin{table}
+\centering\small
+% RE, 11 Dec 2026: the table is now generated by scripts/make_tables.py and read from plots/table_knowledge.tex.
+% The hand-typed version of the same day (its certainty at 9:00 was rounded wrongly: 0.8246 is 0.82, not 0.83):
+%\robin{\begin{tabular}{llrrrrr}
+%\hline
+%Arrival & The player & Choices & Canteen & Certainty & Coordinated & Difference \\
+%\hline
+%8:10 & knows $E^3p$             & 384 & 99\,\% [99, 100] & 0.98 & 0.99 & $-0.01$ [$-0.02$, 0.01] \\
+%8:20 & knows $E^2p$             & 536 & 99\,\% [99, 100] & 0.98 & 0.99 & $-0.01$ [$-0.02$, 0.00] \\
+%8:30 & knows $Ep$               & 530 & 99\,\% [98, 100] & 0.95 & 0.96 & $-0.01$ [$-0.02$, 0.01] \\
+%8:40 & knows $p$                & 515 & 89\,\% [83, 94]  & 0.88 & 0.75 & $+0.13$ [0.09, 0.17] \\
+%8:50 & does not know $p$        & 543 & 50\,\% [41, 58]  & 0.75 & 0.57 & $+0.18$ [0.14, 0.23] \\
+%9:00 & knows that $p$ is false  & 402 & 6\,\% [3, 9]     & 0.83 & 0.67 & $+0.15$ [0.10, 0.21] \\
+%\hline
+%\end{tabular}}
+\robin{\input{plots/table_knowledge}}
+\caption{\robin{Choices, certainty and outcome by what the player knows about $p$, DTU1 and DTU2 together. Canteen: share of the choices that were the canteen. Certainty: mean stated certainty that the colleague makes the same choice. Coordinated: share of these choices in which the two players did make the same choice. Difference: certainty minus coordinated. Brackets: 95\,\% intervals from resampling the 61 pairs.}}
+\label{table:knowledge}
+\end{table}
+
+\paragraph{\robin{Choices and knowledge.}}
+\robin{Table~\ref{table:knowledge} and Fig.~\ref{fig:indistinguish} show the choices by what the player knows about $p$. A player who arrives at $8{:}50$ does not know whether $p$ holds, and goes to the canteen in $50\%$ of the choices. A player who arrives at $8{:}40$ knows $p$, but not whether the colleague knows it, and goes in $89\%$: a step of 40 percentage points (95\,\% interval 32 to 48). Knowing that the colleague knows $p$ as well ($8{:}30$) adds 10 points (5 to 16), and deeper shared knowledge adds nothing. Of the 122 students, 93 never chose the office at an arrival time where they knew $p$. The players thus act on private knowledge of $p$ (question A).}
+
+\robin{The choices do not change over the rounds: at $8{:}50$ the share of canteen choices is $50\%$ in rounds 1--10, $45\%$ in rounds 11--20 and $55\%$ in rounds 21--30, and at $8{:}40$ it is $90\%$, $88\%$ and $91\%$ (Fig.~\ref{fig:rounds-dtu} in Appendix~\ref{appendix:rounds}).} This indicates that there is no behavioral change during the game. Specifically, \robin{the players} never converge to the optimal all-office strategy, and also not to the alternative canteen-before-9 strategy (cf.\ Theorem~\ref{theorem:all-office-or-cut-off} in Section~\ref{sec:formal-analysis}). This apparent lack of behavioral change in higher-order social reasoning games was also identified by Verbrugge~\cite{verbrugge2008learning}.
+\robinnote{Tidsseriefiguren (gammel Fig.\ 4) er tegnet om for DTU1 og DTU2 alene og står nu i Appendix~\ref{appendix:rounds} (Fig.~\ref{fig:rounds-dtu}; script: scripts/make\_rounds\_figure.py). Den gamle figur blandede MTurk og DTU, og linjen for 9:00 faldt dér mest, fordi MTurk-spillerne forsvinder efter runde 10. Hældningerne for DTU er alle tæt på nul. Verbrugge-henvisningen er ikke tjekket mod kilden.}
+
+\robin{In the Consecutive Number Game (black points in Fig.~\ref{fig:indistinguish}) the step is at the same place: $20\%$ white stones at card 8, where the player does not know $p$, $75\%$ at card 7, and $100\%$ from card 6 down. The lower share at card 8} might be due to the fact that in this version of the game, miscoordination leads to immediately losing all earnings, so the penalty of miscoordination is even clearer and higher in this version of the game.
+
+\paragraph{\robin{Certainty and outcome.}}
+\robin{Table~\ref{table:knowledge} also compares the certainty that the players state with how often the two in fact make the same choice.} Arriving at $8{:}30$ or earlier is deemed sufficiently early to visit the canteen with very high confidence\robin{, and rightly so: these players state a certainty of 0.95 to 0.98 and coordinate in $96$ to $99\%$ of their choices. At the three arrival times around the deadline the players are less certain, but not nearly enough: at $8{:}40$, $8{:}50$ and $9{:}00$ they state 0.88, 0.75 and 0.82, and coordinate in $75\%$, $57\%$ and $67\%$ of their choices (question B). When both players arrive before $8{:}50$, they meet in the canteen in $97\%$ of the rounds.} As soon as a pair has a player who arrives at $8{:}50$, however, the result changes drastically. Suddenly almost half of such pairs miscoordinate \robin{($41\%$ when the other arrives at $8{:}40$ and $46\%$ when the other arrives at $9{:}00$), and $87\%$ of all 271 miscoordinations fall on these two combinations of arrival times.}
+
+\paragraph{\robin{What the players take to be common knowledge.}}
+\robin{After the game,} we asked participants the following post-game question:
+\begin{quote}
+\indent
+``Imagine you could have agreed beforehand with your colleague about a point in time where it is safe to go to the canteen. What time would that be?'' \textit{('I don't know', 'There is no such time', 8:00, 8:10, 8:20, 8:30, 8:40, 8:50, 9:00, 9:10)}
+\end{quote}
+The results show that most answers range from 8:30 to 8:50 \robin{(87 of the 119 answers, $73\%$; the most frequent answer is $8{:}40$, where a player has only private knowledge of $p$)}. Notice that the correct answer, ``there is no such time'', is chosen by \robin{13 students ($11\%$)}.
+To specifically address the issue of whether they wrongly infer common knowledge, we asked a final post-game question:
+\begin{quote}
+\indent
+``Imagine you arrive at $8{:}10$ am. Is it common knowledge between you and your colleague that it is safe to go to the canteen, that is, you both arrived before $9{:}00$ am?''. \textit{(`Yes', `No', `Don't know')}
+\end{quote}
+\robin{Of the 117 students who answered, 103 ($88\%$)} responded that it was common knowledge that both players arrived before $9{:}00$ when they themselves had arrived at $8{:}10$\robin{, where the shared knowledge of $p$ is in fact three levels deep (question C)}. The answers may signify that indeed they believe there to be common knowledge in the strict technical (logical) sense. But of course the answers could also pertain to the everyday linguistic usage of the term `common knowledge', which is less strict.
+\robinnote{Figuren med de to spørgsmål findes nu kun for DTU (meeting\_prep\_20261119/scripts/output/fig7\_cutoff\_DTU.pdf) og kunne stå i appendiks. Interviewene fra DIS er udeladt, fordi transskriptionerne ikke er tjekket.}
 
 \section{Discussion}
 
@@ -666,6 +767,17 @@ Using a generalized linear mixed-effects model with the arrival time and the thr
 Code and data are available on github (\url{https://github.com/gavstrik/Paper_canteen_dilemma}).
 
 
+% RE, 11 Dec 2026: new appendix subsection (written by Claude on request). The figure is the old Figure 4
+% (python/fig4.ipynb) redrawn for DTU1 and DTU2 only, by scripts/make_rounds_figure.py; numbers in plots/rounds_numbers.json.
+\subsection{\texorpdfstring{\robin{Choices over the rounds}}{Choices over the rounds}}\label{appendix:rounds}
+\robin{Fig.~\ref{fig:rounds-dtu} shows the share of canteen choices in each round for each arrival time, DTU1 and DTU2 together. The lines for $8{:}40$, $8{:}50$ and $9{:}00$ are straight lines through the rounds, fitted with each round weighted by its number of choices. Their slopes are close to zero: $-0.4$ percentage points per 10 rounds at $8{:}40$ (95\,\% interval $-4.5$ to $4.0$), $+0.8$ at $8{:}50$ ($-6.1$ to $7.1$) and $-1.9$ at $9{:}00$ ($-5.3$ to $1.0$); the intervals come from resampling the 61 pairs. A game ended when a player had lost the whole endowment, so the later rounds have fewer pairs (49 in round 20, 36 in round 30). Among the 36 pairs that played all 30 rounds the slopes are also close to zero ($-1.8$, $+2.9$ and $+0.8$).}
+
+\begin{figure}
+\centering\includegraphics[width=0.85\linewidth]{fig_rounds_DTU}
+\caption{\robin{Share of canteen choices for each arrival time as a function of the round, DTU1 and DTU2 together (3172 choices by 61 pairs). The size of a point shows the number of choices behind it. The lines for $8{:}40$, $8{:}50$ and $9{:}00$ are fitted with each round weighted by its number of choices.}}
+\label{fig:rounds-dtu}
+\end{figure}
+
 \section{Payoffs and Penalties} \label{appendix:payoffs}
 
 \tobo{This has to be fixed. Now it's about the DTU experiments.}
@@ -679,13 +791,20 @@ Code and data are available on github (\url{https://github.com/gavstrik/Paper_ca
 \begin{proof}[Proof of Lemma~\ref{lemma:no-canteen-at-nine}]
 We prove the contrapositive. Consider a strategy profile $\sigma$ with $\sigma(n) = r$ for some $n \geq \ncut$. We can assume $n$ to be odd, the other case being proved similarly. 
 %This implies $n \geq \ncut + 1$.
-Now define a strategy profile $\sigma'$ which is identical to $\sigma$ except $\sigma'(n') = s$ for all $n' \geq \ncut$.  We want to show that $\sigma'$ strictly dominates $\sigma$, implying that $\sigma$ is not optimal. First note that
- $u_{(n,n + 1)}(\sigma') = \umid$
+Now define a strategy profile $\sigma'$ which is identical to $\sigma$ except $\sigma'(n') = s$ for all $n' \geq \ncut$.  We want to show that $\sigma'$ strictly dominates $\sigma$, implying that $\sigma$ is not optimal.
+% RE, 11 Dec 2026: the pair (n,n+1) does not exist when n = n_max; a neighbour m >= n_cut is used instead (needs n_cut < n_max). Old lines kept as comments.
+\robin{Let $m$ be a neighbour of $n$ with $m \geq \ncut$: take $m = n+1$ if $n < \nmax$, and $m = n-1$ if $n = \nmax$ (then $m \geq \ncut$, provided that $\ncut < \nmax$).}
+First note that
+% $u_{(n,n + 1)}(\sigma') = \umid$
+ $u_{\robin{(n,m)}}(\sigma') = \umid$
  by definition of $\sigma'$.
 For this number pair, it is impossible to receive the utility $\umax$, so $\umid$ is the highest possible payoff for this pair. 
 Hence any strategy profile not specifying $(s,s)$ at this number pair 
-will have a strictly lower (expected) payoff at this pair. Since $\sigma(n) = r$, $\sigma$ does \emph{not} specify $(s,s)$ at $(n,n + 1)$, and hence we get 
-$u_{(n,n + 1)}(\sigma') > u_{(n,n + 1)}(\sigma)$.  
+will have a strictly lower (expected) payoff at this pair.
+%Since $\sigma(n) = r$, $\sigma$ does \emph{not} specify $(s,s)$ at $(n,n + 1)$, and hence we get
+%$u_{(n,n + 1)}(\sigma') > u_{(n,n + 1)}(\sigma)$.
+Since $\sigma(n) = r$, $\sigma$ does \emph{not} specify $(s,s)$ at \robin{$(n,m)$}, and hence we get
+$u_{\robin{(n,m)}}(\sigma') > u_{\robin{(n,m)}}(\sigma)$.
 This proves the existence of a number pair for which $\sigma'$ has a strictly higher utility than $\sigma$. To prove $U(\sigma') > U(\sigma)$, we hence only need to prove that $u_\mathbf{n'}(\sigma') \geq u_\mathbf{n'}(\sigma)$ for all $\mathbf{n'} = (n'_1,n'_2) \in N$. When $n'_1,n'_2 < \ncut$ this is trivial, as we then have $\sigma'(n'_i) = \sigma(n'_i)$ by definition of $\sigma'$. When $n'_j \geq \ncut$ for some $j$, $\sigma'(n'_j) = s$ by definition.
 If $u_{\bf n'}(\sigma) = \umin$, we immediately get $u_{\bf n'}(\sigma') \geq u_{\bf n'}(\sigma)$, since $\umin$ is the lowest payoff. If $u_{\bf n'}(\sigma) = \umid$ then also $u_{\bf n'}(\sigma') = \umid$, since $\sigma'$ has an $s$ in all the places where $\sigma$ has. 
 \end{proof}
