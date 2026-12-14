@@ -220,6 +220,35 @@
     }
    }
   },
+  "next choice at 8:50, by the outcome of the last round at 8:50": {
+   "after a miscoordination": {
+    "cases": 171,
+    "switches": 55,
+    "share": 0.322
+   },
+   "after a coordination": {
+    "cases": 250,
+    "switches": 39,
+    "share": 0.156
+   },
+   "difference": 0.166,
+   "difference_ci": [
+    0.096,
+    0.235
+   ],
+   "after a miscoordination, by the last choice": {
+    "canteen, then office": {
+     "cases": 89,
+     "switches": 28,
+     "share": 0.315
+    },
+    "office, then canteen": {
+     "cases": 82,
+     "switches": 27,
+     "share": 0.329
+    }
+   }
+  },
   "outcome by arrival combination": {
    "8:00/8:10": {
     "rounds": 133,

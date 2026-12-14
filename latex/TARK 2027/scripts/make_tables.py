@@ -76,7 +76,9 @@ PLOTS = TARK / "plots"
 ARRIVALS = [8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 9.0, 9.1]
 LABELS = ["8:00", "8:10", "8:20", "8:30", "8:40", "8:50", "9:00", "9:10"]
 CUTOFF = 6                      # index of 9:00 in ARRIVALS
-ROWS = ["8:10", "8:20", "8:30", "8:40", "8:50", "9:00"]     # arrival times shown in Table 2
+# arrival times shown in Table 2. RE, 14 Dec 2026: 8:00 and 9:10 added (they were left out on 11 Dec),
+# so that the choices in the table add up to the 3,172 of Table 1 and Fig. 1.
+ROWS = ["8:00", "8:10", "8:20", "8:30", "8:40", "8:50", "9:00", "9:10"]
 ENDOWMENT = 30
 SEED = 20261119                 # same seed and procedure as the tables of 13 Nov 2026
 N_BOOT = 2000
@@ -406,6 +408,37 @@ def text_numbers(d):
         t: {str(k): {"choices": int(len(g)), "canteen": round(float(g.choice.mean()), 3)}
             for k, g in d[d.pos == LABELS.index(t)].groupby(third[d.pos == LABELS.index(t)], observed=True)}
         for t in ["8:40", "8:50"]}
+
+    # [new 2026] (14 Dec) what a player does the next time they arrive at 8:50, by whether the last
+    # round in which they arrived at 8:50 was coordinated or not. "Switch" = the choice differs from
+    # the choice of that last round. Interval of the difference: the 61 pairs resampled, as in Table 2.
+    s = d[d.pos == LABELS.index("8:50")].sort_values(["code", "round"])
+    s = s.assign(last_choice=s.groupby("code").choice.shift(1), last_match=s.groupby("code").match.shift(1))
+    s = s.dropna(subset=["last_choice"])
+    s = s.assign(switch=(s.choice != s.last_choice).astype(int), miss=(s.last_match == 0).astype(int))
+    assert s.groupby("code")["round"].apply(lambda x: x.is_monotonic_increasing).all()
+    rate = lambda x: float(x.switch.sum() / len(x))
+    after_miss, after_coord = s[s.miss == 1], s[s.miss == 0]
+    pairs = sorted(d.pair.unique())
+    cells = np.zeros((len(pairs), 4))                      # per pair: switches and cases, after a miss / after coordination
+    for i, p in enumerate(pairs):
+        x = s[s.pair == p]
+        cells[i] = [x[x.miss == 1].switch.sum(), (x.miss == 1).sum(), x[x.miss == 0].switch.sum(), (x.miss == 0).sum()]
+    assert cells[:, 1].sum() == len(after_miss) and cells[:, 3].sum() == len(after_coord)
+    rng = np.random.RandomState(SEED)
+    b = np.array([cells[rng.choice(len(pairs), size=len(pairs), replace=True)].sum(0) for _ in range(N_BOOT)])
+    b_diff = b[:, 0] / b[:, 1] - b[:, 2] / b[:, 3]
+    R["next choice at 8:50, by the outcome of the last round at 8:50"] = {
+        "after a miscoordination": {"cases": int(len(after_miss)), "switches": int(after_miss.switch.sum()),
+                                    "share": round(rate(after_miss), 3)},
+        "after a coordination": {"cases": int(len(after_coord)), "switches": int(after_coord.switch.sum()),
+                                 "share": round(rate(after_coord), 3)},
+        "difference": round(rate(after_miss) - rate(after_coord), 3),
+        "difference_ci": [round(float(np.percentile(b_diff, 2.5)), 3), round(float(np.percentile(b_diff, 97.5)), 3)],
+        "after a miscoordination, by the last choice": {
+            name: {"cases": int(len(x)), "switches": int(x.switch.sum()), "share": round(rate(x), 3)}
+            for name, x in (("canteen, then office", after_miss[after_miss.last_choice == 1]),
+                            ("office, then canteen", after_miss[after_miss.last_choice == 0]))}}
 
     # [RE original] outcome of each round of each pair, by the two arrival times.
     # From software/python/fig3_miscoordinations.ipynb (RE, 2020), cells 3 and 5: the two rows of a
