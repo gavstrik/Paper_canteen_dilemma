@@ -40,6 +40,21 @@
   \usepackage{breakurl}           % Not needed if you use pdflatex only.
 \fi
 
+% RE, 15 Dec 2026: two reference lists. The normal list, after the TODO list, has only the works cited in the new paper.
+% In the TODO list and the old text \cite is switched to \citeold, which points to a second, fixed list (old_refs.tex)
+% at the very end, numbered [O1], [O2], ... BibTeX does not see these citations.
+\makeatletter
+\let\citenew\cite
+\DeclareRobustCommand{\citeold}[2][]{{\@fileswfalse\def\old@keys{}%
+  \@for\old@k:=#2\do{\edef\old@k{\expandafter\@firstofone\old@k\@empty}%
+    \edef\old@keys{\ifx\old@keys\@empty\else\old@keys,\fi old:\old@k}}%
+  \def\old@opt{#1}\ifx\old@opt\@empty
+    \expandafter\citenew\expandafter{\old@keys}%
+  \else
+    \def\old@next{\citenew[{#1}]}\expandafter\old@next\expandafter{\old@keys}%
+  \fi}}
+\makeatother
+
 % RE, 14 Dec 2026: new title (a title footnote on the arXiv version was tried and removed the same day; the arXiv paper is cited in Section 4 instead); the title until then is commented out on the next two lines.
 \title{%The Curse of Shared Knowledge:
 %Recursive Belief Reasoning in a Coordination Game with Imperfect Information
@@ -77,7 +92,8 @@ present %in the initial state of the game.
 \robin{from the start}. As in Rubinstein's game, \robin{safe} coordination for the highest payoff requires a specific fact to be common knowledge between players. However, \robin{in our game} this fact \robin{can never be more than} $n$th-order shared knowledge for some $n$. \robin{We prove that only two strategy profiles can be optimal, and that with the payoffs of our experiments the optimal one is never to attempt the highest payoff.} Our \robin{experimental} findings reveal that even when only having private %or shallow depths of shared 
 knowledge, 
 %at quite shallow depths of shared knowledge (low values of $n$), p
-\robin{most} players behave as though they possess common knowledge, and %claim similar levels of certainty that their actions will guarantee coordination
+\robin{most players attempt to coordinate on the highest payoff} %players behave as though they possess common knowledge, 
+and %claim similar levels of certainty that their actions will guarantee coordination
  \robin{are more certain of coordinating than their results warrant}, despite this incurring significant penalties. This behaviour persists %even in the repeated-game setting
 \robin{throughout the 30 rounds of the game}. Post-game questions %and qualitative interviews
 further indicate that players generally falsely believe %to have
@@ -88,6 +104,19 @@ shared knowledge of low order.
 \end{abstract}
 
 \input{body}
+
+\bibliographystyle{eptcs}
+\bibliography{../cd}
+
+% RE, 15 Dec 2026: the appendix of the new paper, after the references
+\appendix
+\let\cite\citenew
+\input{appendix}
+
+% RE, 15 Dec 2026: everything below is NOT part of the new paper: old text, old appendix, EPTCS template text
+\clearpage
+\let\cite\citeold
+\input{old_stuff}
 \input{supplementary}
 
 
@@ -159,10 +188,10 @@ recommended to deal with underscores in DOIs. This is not needed when
 using {\ttfamily $\backslash$usepackage$\{$breakurl$\}$} and not {\ttfamily pdflatex}.
 
 
-\bibliographystyle{eptcs}
-\bibliography{../cd}
 
 
 %\nocite{*}
 %\bibliographystyle{eptcs}%\bibliography{generic}
+\input{old_refs}
+
 \end{document}

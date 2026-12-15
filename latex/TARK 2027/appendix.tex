@@ -1,0 +1,105 @@
+% appendix.tex -- the appendix of the new paper, printed after the references (RE, 15 Dec 2026, made by Claude on request).
+% Only the parts that Sections 1-5 refer to, in the order in which they are referred to. Black: old text, moved unchanged
+% from body.tex and supplementary.tex. \robin{}: changed or new. The old lines are commented out in the old places.
+
+\section*{\centering Appendix}
+
+\section{Formal definitions of Private, Shared and Common Knowledge}
+\label{A:definitions}
+We can define the notion of common knowledge and related notions a bit more precisely as follows, following the conventions from epistemic logic (see e.g.\ Herzig and Mauffre~\cite{herzig2015share}). Given a proposition $p$ and an agent $i$, we use $K_i p$ to denote that agent $i$ knows $p$. Given a group of agents $G = \{1,\dots,m\}$, we say that $p$ is \emph{private knowledge} in $G$ if at least one of the agents \robin{knows} $p$, that is, if $K_i p$ is true for some $i \in G$. We use $E_G p$ to denote that everybody in $G$ knows $p$, that is, for all $i \in G$, it is true that $K_i p$. Whenever it is not necessary to be explicit about the group of agents $G$, we will just write $E p$ and say ``everybody knows $p$''. For all $n$, we then recursively define $E^n p$ to be shorthand for $E E^{n-1} p$, where $E^1 p$ is shorthand for $E p$. So for instance $E^2 p$ expresses that ``everybody knows that everybody knows that $p$'', and in general $E^n p$ means we have $n$ iterations of ``everybody knows that'' in front of $p$. We read $E^n p$ as ``everybody knows $p$ to depth/order $n$''. We also call this \emph{shared knowledge} (of $p$) to depth/order $n$, or \emph{$n$th-order shared knowledge}. When we say that $p$ is \emph{shared knowledge}, we mean that it is shared knowledge to depth $n$ for some $n \geq 1$. \emph{Common knowledge} of $p$ then means that $E^n p$ is true for all $n \in \mathbb{N}$.
+
+In epistemic logic, the three notions---private, shared and common knowledge---are usually not considered to be mutually exclusive. So if $p$ is common knowledge, it is also automatically both shared and private, since when the conditions for $p$ being common knowledge are satisfied, also the conditions for it being shared and private are satisfied. However, in many cases, as in our paper, we want to make an exclusive distinction between the three types of knowledge. We can define $p$ to be \emph{shared knowledge only} if it is shared knowledge but not common knowledge. Thus, $p$ is shared knowledge only if for some $n$ we have $E^n p$ but not $E^{n+1} p$. Similarly, we can say that $p$ is \emph{private knowledge only} if $p$ is private but not shared knowledge. Thus, $p$ is private knowledge only if $K_i p$ holds for some, but not all, $i$. %In most texts, as in ours, it is left implicit whether private and shared knowledge are interpreted inclusive or exclusive, that is, one doesn't explicitly distinguish between ``shared knowledge'' and ``shared knowledge only''. Normally it is clear from the context whether one intends the concept to be interpreted exclusively or inclusively. 
+
+In our paper, we interpret the concepts exclusively, although we make an exception for private knowledge. When $p$ is known by all agents, we say that $p$ is both private and (first-order) shared knowledge. The exact border between private and shared knowledge \robin{varies} significantly between different papers. De Freitas et al.~\cite{de2019common} consider the case $E p$ to still only be private knowledge, and for $p$ to be considered shared knowledge furthermore requires that there is at least one agent $i$ knowing $E p$ to be true (that is, requires $K_i E p$ to be true for some $i \in G$). The point of De Freitas et al.\ is that if only $E p$ is true, it is not really shared knowledge, but only private knowledge held by everyone in $G$. In our paper, we have sought a compromise between the terminology by De Freitas et al. and the standard terminology in epistemic logic, and hence we have the overlap between private and shared knowledge.
+
+
+\section{Informal proof for the trekking example}
+\label{app:trekking-proof}
+We here give an informal proof that in the introductory example, $n$th-order shared knowledge, for any $n$, is insufficient for Agnes and Bertram to safely coordinate going to the base. To derive a contradiction, suppose $n$th-order shared knowledge for some $n$ is sufficient to guarantee that both go to the base. Since $n$ successful message deliveries guarantee $n$th-order knowledge, 
+there must then exist a smallest number $n_0$ such that the successful delivery of the $n_0$th message is sufficient to guarantee meeting at the base. Since $n_0$ is the smallest such number, the successful delivery of the $(n_0-1)$st message is not sufficient to guarantee meeting at the base (and we know that $n_0-1 \geq 1$, since we already in the introduction concluded that two successful message deliveries is insufficient). Now note that at the moment when the $n_0$th message has been successfully delivered, the sender of this message is still uncertain about whether it was actually received, and hence the sender is only certain that the first $n_0-1$ messages has been successfully delivered.  In other words, the sender of the $n_0$th message considers it possible---even after the successful delivery of the message---that only the first $n_0-1$ messages were successfully delivered, in which case it is \emph{not} safe to go to the base. Hence that person will after having sent the $n_0$th message still consider it unsafe to go to the base, and will choose to go to the top. This is a contradiction, completing the proof. This proof is stated in rather informal terms, but can be turned into a formal, mathematical proof similar to the treatment of the coordinated attack problem in Fagin et al.~\cite{fagin1995reasoning}. The example here is in fact modelled after the coordinated attack problem.
+
+
+\section{Payoffs and Penalties} \label{appendix:payoffs}
+
+%\tobo{This has to be fixed. Now it's about the DTU experiments.}
+\robinnote{TOBO: afsnittet handler nu om DTU. Den gamle tekst kaldte scoringsreglen ``strictly proper''. Det gælder kun for kontorvalg, ikke for kantinevalg, så de sidste linjer er skrevet om. Er du enig?}
+
+% All MTurk players finishing the game were paid a participation fee of \$2. In addition, a bonus could be earned if players did well. Before the game started, the bonus was set to \$10 for all participants. After each round, the bonus was
+\robin{The DTU students started with an endowment of \$30. After each round, it was} reduced by a personal penalty, depending on the two players' choices. Penalties are calculated using a logarithmic scoring rule and by ordering them to be minimized by successful coordinations into the canteen. Penalties are maximized by any type of miscoordination or forbidden choice (i.e.\ going to the canteen at 9:00 or later). Office coordinations are designed to have larger penalties than canteen coordinations, but smaller penalties than miscoordinations in order to make sure that coordination remains the main objective of the game. Penalties are defined as negative utility values in the following way. First, we define the chosen action $a_i$ by player $i$, $i=1,2$, to take binary values encoding the canteen option ($a_i=0$) and the office option ($a_i=1$), and define their respective certainty estimates $e_i \in \{0.5, 0.625, 0.75, 0.875, 0.99\}$\robin{, which stand for the five answers ``very uncertain'', ``slightly certain'', ``somewhat certain'', ``quite certain'' and ``very certain''}. We can then express the utility $u$ \robin{(in dollars)} received by player $1$ as $u(e_1, a_1, a_2) = (1-|a_1-a_2| + a_1a_2)ln(e_1) + 2|a_1-a_2|ln(1-e_1)$, and symmetric for player 2. If any of the players choose the canteen at 9:00 or after, the utility becomes $u(e_1,a_1,a_2) = 2ln(1-e_1)$ for player 1 (and symmetric for player 2), corresponding to a miscoordination. As an example, imagine player 1 arrives at $8{:}40$ and choses the canteen, $a_1=0$. She estimates the probability that her colleague also will to go to the canteen to ``somewhat certain'', $e_1=0.75$. If her colleague indeed chooses the canteen, $a_2=0$, her utility will be $u(e_1,a_1,a_2) = ln(e_1) = -0.29$, but if her prediction proves false and her colleague chooses the office instead, her utility will be $u(e_1,a_1,a_2) = 2ln(1-e_1)=-2.77$. If she goes to the office just like her colleague, her utility is $u(e_1,a_1,a_2) = 2ln(e_1)=-0.58$. 
+%It should be noted that the logarithmic scoring rule used here is strictly proper. It is therefore not surprising that we find a good match between estimates and actual choices at arrival times different from those that are prone to miscoordinations, as seen in Fig.~\ref{fig:certain}, indicating that loss minimization remained a central concern and that participants made their choices and estimates as honestly as possible \cite{good1992rational, seidenfeld1985calibration, palfrey2009eliciting}.
+\robin{At the highest certainty, $e_1=0.99$, the penalties are \$0.01 for coordination into the canteen, \$0.02 for coordination into the offices and \$9.21 for a miscoordination. Coordinating into the offices in all 30 rounds thus costs \$0.60.}
+
+\robin{For office choices the scoring rule is strictly proper: players minimise their expected penalty by stating their true belief. For canteen choices it is not, because only the penalty for miscoordination carries the factor 2. A player who goes to the canteen and believes with probability $q$ that the colleague does the same minimises the expected penalty by stating $q/(2-q)$, which is lower than $q$; for $q=0.75$ it is $0.6$. The rule thus gives canteen players a reason to understate their certainty, and cannot explain why the certainty stated at $8{:}40$ is too high.}
+
+
+\section{\texorpdfstring{Full Rule Set for the \robin{Consecutive Number Game}}{Full Rule Set for the Consecutive Number Game}}\label{app:dis-rules-full} 
+
+This game is a 2-player cooperative coordination game with 15 rounds. The 2 players have to try to coordinate their actions, and if they are successful, they will both achieve the same positive reward (so it's not a zero-sum game). The positive reward can either be \$1 or \$2. If you're miscoordinated, you lose all the money you earned so far in the game. After the 15 rounds, you get to keep the rewards you have accumulated. Well, actually, in this version of the game, you will not be paid actual money, but you should try to behave as if you did, i.e., try to maximize the reward.
+
+  
+
+In each round, each player is dealt a face down card. On the face of the card there is a number in the interval 2--10 (it's a card from a deck of standard playing cards). The numbers on the two dealt cards are always exactly 1 apart, so if for instance one of the players gets a 3, then the other will either be getting a 2 or a 4. And since 10 is the maximum, if one player gets a 10, necessarily the other player is getting a 9. And similarly, if one gets a 2, necessarily the other gets a 3.  
+
+When the cards are dealt, each player looks at the number on their own card without showing it to the other. The two players are not allowed to communicate or exchange any kind of information during the game. After each player has inspected their own card, they should hide either a white or a black marble stone in their hand and put the hand on the table. Each player has to make an individual choice without communicating with or revealing it to the other player. 
+
+When both players have their closed hands with the hidden stones on the table, they wait for the facilitator to tell them that now they can open their hands to reveal the two stones, and they can also turn their cards to reveal their numbers.  
+
+Both players then receive rewards depending on the colors of their stones and the numbers on their cards. The white marble stone is worth \$2, and the black marble stone is worth \$1, but you only get to keep your stones (money) if you choose the same stone as the opponent, and additionally, if you both choose the white stones, you only get to keep them if both card numbers are strictly below 9. In more details:  
+\begin{enumerate}
+\item[a)] If one player chose a white stone and the other a black stone, then they both lose all the stones (money) they have received in the game so far.
+\item[b)] If both players chose a black stone, they both receive \$1 (i.e., a black stone).
+\item[c)] If both players chose a white stone, then they both receive \$2 (i.e., a white stone), but only if both numbers are strictly below 9, meaning they are both in the interval 2--8. If not, the players lose all the money (stones) they have received in the game so far.
+\end{enumerate} 
+
+
+\section{Proofs of the Lemmas}\label{app:lemma-proofs}
+
+\begin{proof}[Proof of Lemma~\ref{lemma:no-canteen-at-nine}]
+We prove the contrapositive. Consider a strategy profile $\sigma$ with $\sigma(n) = r$ for some $n \geq \ncut$. We can assume $n$ to be odd, the other case being proved similarly. 
+%This implies $n \geq \ncut + 1$.
+Now define a strategy profile $\sigma'$ which is identical to $\sigma$ except $\sigma'(n') = s$ for all $n' \geq \ncut$.  We want to show that $\sigma'$ strictly dominates $\sigma$, implying that $\sigma$ is not optimal.
+% RE, 11 Dec 2026: the pair (n,n+1) does not exist when n = n_max; a neighbour m >= n_cut is used instead (needs n_cut < n_max). Old lines kept as comments.
+\robin{Let $m$ be a neighbour of $n$ with $m \geq \ncut$: take $m = n+1$ if $n < \nmax$, and $m = n-1$ if $n = \nmax$ (then $m \geq \ncut$, provided that $\ncut < \nmax$).}
+First note that
+% $u_{(n,n + 1)}(\sigma') = \umid$
+ $u_{\robin{(n,m)}}(\sigma') = \umid$
+ by definition of $\sigma'$.
+For this number pair, it is impossible to receive the utility $\umax$, so $\umid$ is the highest possible payoff for this pair. 
+Hence any strategy profile not specifying $(s,s)$ at this number pair 
+will have a strictly lower (expected) payoff at this pair.
+%Since $\sigma(n) = r$, $\sigma$ does \emph{not} specify $(s,s)$ at $(n,n + 1)$, and hence we get
+%$u_{(n,n + 1)}(\sigma') > u_{(n,n + 1)}(\sigma)$.
+Since $\sigma(n) = r$, $\sigma$ does \emph{not} specify $(s,s)$ at \robin{$(n,m)$}, and hence we get
+$u_{\robin{(n,m)}}(\sigma') > u_{\robin{(n,m)}}(\sigma)$.
+This proves the existence of a number pair for which $\sigma'$ has a strictly higher utility than $\sigma$. To prove $U(\sigma') > U(\sigma)$, we hence only need to prove that $u_\mathbf{n'}(\sigma') \geq u_\mathbf{n'}(\sigma)$ for all $\mathbf{n'} = (n'_1,n'_2) \in N$. When $n'_1,n'_2 < \ncut$ this is trivial, as we then have $\sigma'(n'_i) = \sigma(n'_i)$ by definition of $\sigma'$. When $n'_j \geq \ncut$ for some $j$, $\sigma'(n'_j) = s$ by definition.
+If $u_{\bf n'}(\sigma) = \umin$, we immediately get $u_{\bf n'}(\sigma') \geq u_{\bf n'}(\sigma)$, since $\umin$ is the lowest payoff. If $u_{\bf n'}(\sigma) = \umid$ then also $u_{\bf n'}(\sigma') = \umid$, since $\sigma'$ has an $s$ in all the places where $\sigma$ has. 
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lemma:no-c-after-o}]
+It suffices to prove that any strategy profile with $\sigma(n) = s$ and $\sigma(n + 1) = r$ for some $n$ is non-optimal. %We need to prove that then $\sigma$ is not optimal, i.e., we need to find a strategy profile $\sigma'$ that dominates $\sigma$. 
+If $\sigma(n') = r$ for some $n' \geq \ncut$, non-optimality follows
+immediately from Lemma~\ref{lemma:no-canteen-at-nine}. We can hence assume that $\sigma(n') = s$ for all $n' \geq \ncut$.  Since $\sigma(n + 1) = r$, we can thus also conclude that $n + 1 < \ncut$.
+Now define $\sigma'$ to be identical to $\sigma$ except that we let $\sigma'(n') = r$ for all $n' \leq n$.
+We want to show that $U(\sigma') > U(\sigma)$. First consider the number pair $\mathbf{n} = (n,n + 1)$. We immediately get $u_{\bf n}(\sigma') = \umax > \umin = u_{\bf n}(\sigma)$.
+To prove $U(\sigma') > U(\sigma)$, it hence now only remains to prove that $u_{\bf n'}(\sigma') \geq u_{\bf n'}(\sigma)$ for all $\mathbf{n'} = (n'_1,n'_2) \in N$. The only non-trivial case is when $n'_i \leq n$ for some $i$ 
+(in all other cases, $\sigma'(\bf n') = \sigma(\bf n')$). 
+If $n'_i \leq n$ then either we also have $n'_{3-i} \leq n$ or else $n'_i = n$ and $n'_{3-i} = n + 1$. The latter case has already been covered, so we only need to consider the case of $n'_1,n'_2 \leq n$. Then $\sigma'(n'_1) = \sigma'(n'_2) = r$, by definition of $\sigma'$, so $u_{\bf n'}(\sigma') = \umax$. Since $\umax$ is the highest possible payoff, we immediately get $u_{\bf n'}(\sigma') \geq u_{\bf n'} (\sigma)$, and we're done.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lemma:canteen-propagate}]
+  It suffices to prove that if $\sigma$ is a strategy profile with $\sigma(n) = r$ and $\sigma(n + 1) = s$ for some $n < \ncut - 1$, then $\sigma$ is not optimal. We can assume $n$ to be odd, the other case being symmetric. Consider the strategy profile $\sigma'$ that is like $\sigma$ except $\sigma(n + 1) = r$. Note that $u_{\bf n}(\sigma') = u_{\bf n}(\sigma)$ when $\bf n$ doesn't contain $n + 1$. To prove that $\sigma'$ strictly dominates $\sigma$, we hence only need to prove that $u_{(n,n + 1)}(\sigma') + u_{(n + 2,n + 1)}(\sigma') > u_{(n,n + 1)}(\sigma) + u_{(n + 2,n + 1)}(\sigma)$.
+We have $u_{(n,n + 1)}(\sigma) = \umin$ and $u_{(n,n + 1)}(\sigma') = \umax$, so we need to prove $\umax + u_{(n + 2,n + 1)}(\sigma') > \umin + u_{(n + 2,n + 1)}(\sigma)$. Since $\sigma(n + 1) = s$, we get $u_{(n + 2,n + 1)}(\sigma) < \umax$. Since the lowest payoff is $\umin$, we now get $\umax + u_{(n + 2,n + 1)}(\sigma') \geq \umax + \umin > u_{(n + 2,n + 1)}(\sigma) + \umin$, as required.
+\end{proof}
+
+
+\section{\texorpdfstring{\robin{Post-Game Questions and Data}}{Post-Game Questions and Data}}\label{app:questions}
+\robin{After the game the students were asked the following two questions, which we use in Section~\ref{sec:experiment-results}:}
+\begin{quote}
+``Imagine you could have agreed beforehand with your colleague about a point in time where it is safe to go to the canteen. What time would that be?" \textit{(`I don't know', `There is no such time', 8:00, 8:10, 8:20, 8:30, 8:40, 8:50, 9:00, 9:10)}
+\end{quote}
+\begin{quote}
+``Imagine you arrive at 8:10 am. Is it common knowledge between you and your colleague that it is safe to go to the canteen, that is, you both arrived before 9:00 am?''. \textit{(`Yes', `No', `Don't know')}
+\end{quote}
+\robin{Five further questions, which we do not use here, are given in~\cite{bolander2020curse}.}
+
+Complete anonymized data files and all code can be downloaded from \url{https://github.com/gavstrik/Paper_canteen_dilemma}.
